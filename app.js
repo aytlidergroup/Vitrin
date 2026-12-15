@@ -135,17 +135,7 @@ function saveModels() { saveJSON('vatra-shawarma-models', models); }
 function getAsset(model) {
   const local = localAssets.get(model.id);
   if (local) return local;
-  if (model.id === 'shawarma-10') return { url: './assets/shawarma-10.glb', kind: 'model', bundled: true };
-  if (model.id === 'shawarma-09') return { url: './assets/shawarma-09.glb', kind: 'model', bundled: true };
-  if (model.id === 'shawarma-08') return { url: './assets/shawarma-08.glb', kind: 'model', bundled: true };
   if (model.id === 'shawarma-07') return { url: './assets/shawarma-07.glb', kind: 'model', bundled: true };
-  if (model.id === 'shawarma-06') return { url: './assets/shawarma-06.glb', kind: 'model', bundled: true };
-  if (model.id === 'shawarma-05') return { url: './assets/shawarma-05.glb', kind: 'model', bundled: true };
-  if (model.id === 'shawarma-04') return { url: './assets/shawarma-04.glb', kind: 'model', bundled: true };
-  if (model.id === 'shawarma-03') return { url: './assets/shawarma-03.glb', kind: 'model', bundled: true };
-  if (model.id === 'shawarma-02') return { url: './assets/shawarma-02.glb', kind: 'model', bundled: true };
-  if (model.id === 'shawarma-01') return { url: './assets/shawarma-01.glb', kind: 'model', bundled: true };
-  
   return null;
 }
 function showToast(message) {
@@ -249,9 +239,8 @@ function renderCarousel() {
     }
     if (isNew) el.track.append(card);
   });
-  const selected = models[selectedIndex];
-  const selectedAsset = getAsset(selected);
-  el.ovenBackground.classList.toggle('is-visible', Boolean(selected.isRotisserie && selectedAsset?.kind === 'model'));
+  // Keep the cooker fixed behind every selected shawarma.
+  el.ovenBackground.classList.add('is-visible');
   el.dots.innerHTML = models.map((model, index) => `<button type="button" class="carousel-dot${index === selectedIndex ? ' is-active' : ''}" data-select-model="${index}" aria-label="${escapeHTML(model.name)}" aria-current="${index === selectedIndex ? 'true' : 'false'}"></button>`).join('');
   el.counter.innerHTML = `${String(selectedIndex + 1).padStart(2, '0')} <i>/</i> ${String(models.length).padStart(2, '0')}`;
   document.querySelector('.stage-caption .caption-kicker').textContent = models[selectedIndex].isRotisserie ? t('rotisserieTag') : t('regularTag');
