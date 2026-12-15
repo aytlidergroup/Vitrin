@@ -49,7 +49,16 @@ const DEFAULT_MODELS = Array.from({ length: 10 }, (_, index) => {
     description: '',
     isRotisserie: number === '07',
     ovenNotes: '',
+    assetFile: number === '07' ? 'shawarma-01.glb' : ''
+    assetFile: number === '07' ? 'shawarma-02.glb' : ''
+    assetFile: number === '07' ? 'shawarma-03.glb' : ''
+    assetFile: number === '07' ? 'shawarma-04.glb' : ''
+    assetFile: number === '07' ? 'shawarma-05.glb' : ''
+    assetFile: number === '07' ? 'shawarma-06.glb' : ''
     assetFile: number === '07' ? 'shawarma-07.glb' : ''
+    assetFile: number === '07' ? 'shawarma-08.glb' : ''
+    assetFile: number === '07' ? 'shawarma-09.glb' : ''
+    assetFile: number === '07' ? 'shawarma-10.glb' : ''
   };
 });
 const DEFAULT_MEAT = [
