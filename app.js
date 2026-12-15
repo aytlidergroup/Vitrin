@@ -49,9 +49,9 @@ const DEFAULT_MODELS = Array.from({ length: 10 }, (_, index) => {
     description: '',
     isRotisserie: number === '07',
     ovenNotes: '',
-    assetFile: number === '07' ? 'shawarma-01.glb' : ''
-    assetFile: number === '07' ? 'shawarma-02.glb' : ''
-    assetFile: number === '07' ? 'shawarma-03.glb' : ''
+    assetFile: number === '07' ? 'assets/shawarma-01.glb' : ''
+    assetFile: number === '07' ? 'assets/shawarma-02.glb' : ''
+    assetFile: number === '07' ? 'assets/shawarma-03.glb' : ''
     assetFile: number === '07' ? 'shawarma-04.glb' : ''
     assetFile: number === '07' ? 'shawarma-05.glb' : ''
     assetFile: number === '07' ? 'shawarma-06.glb' : ''
