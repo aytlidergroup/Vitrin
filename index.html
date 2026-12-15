@@ -71,28 +71,18 @@
         <div class="carousel-dots" id="carousel-dots" role="group" aria-label="Alege modelul shawarma"></div>
         <p class="carousel-hint"><span class="gesture-icon" aria-hidden="true">↔</span><span data-i18n="swipeHint">Glisează pentru a schimba modelul</span></p>
       </div>
-
       <section class="details-panel glass" aria-labelledby="details-heading">
         <div class="details-intro">
-          <div><p class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="detailsEyebrow">FIȘA PRODUSULUI SELECTAT</span></p><h3 id="details-heading">—</h3><p class="details-status" id="details-status" data-i18n="autosaved">Editările se salvează în acest browser</p></div>
-          <label class="rotisserie-toggle glass-inset"><input type="checkbox" id="model-rotisserie"><span class="toggle-track" aria-hidden="true"><i></i></span><span data-i18n="rotisserieToggle">Preparat la rotisor / cuptor</span></label>
+          <div><p class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="detailsEyebrow">MODEL SELECTAT</span></p><h3 id="details-heading">Shawarma 07</h3><p class="details-status" id="details-description" hidden></p></div>
+          <span class="glass-pill details-type" id="details-type">SHAWARMA LA ROTISOR</span>
         </div>
-        <div class="details-fields">
-          <label class="field"><span data-i18n="fieldName">Numele modelului</span><input id="model-name" type="text" maxlength="70" placeholder="Shawarma 07" autocomplete="off"></label>
-          <label class="field field--wide"><span data-i18n="fieldDescription">Descriere scurtă</span><textarea id="model-description" rows="2" maxlength="220" placeholder="Scrie aici detaliile pe care vrei să le prezinți…"></textarea></label>
-          <label class="field field--wide oven-notes" id="oven-notes-wrap"><span data-i18n="fieldOven">Detalii despre rotisor / cuptor</span><textarea id="model-oven-notes" rows="2" maxlength="220" placeholder="Adaugă propriile informații despre acest model…"></textarea></label>
-        </div>
-        <div class="details-actions">
-          <button class="glass-pill upload-model-button" type="button" id="upload-shawarma-asset"><span class="plus-icon">＋</span><span data-i18n="uploadModel">Încarcă PNG sau model GLB</span></button>
-          <span class="local-caption" data-i18n="localOnly">Fișierele și textele rămân pe acest dispozitiv.</span>
-          <input class="visually-hidden" type="file" id="shawarma-asset-input" accept="image/png,.png,.glb,model/gltf-binary" tabindex="-1">
-        </div>
+        <p class="details-status" id="details-oven-notes" hidden></p>
       </section>
     </section>
 
     <section class="meat-section page-wrap" id="meat" aria-labelledby="meat-title">
       <div class="meat-heading">
-        <div><p class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="meatEyebrow">DIN ACEEAȘI VITRINĂ</span></p><h2 id="meat-title" data-i18n="meatTitle">Alte <em>specialități.</em></h2><p class="meat-intro" data-i18n="meatIntro">Adaugă și aranjează oricâte produse din carne dorești.</p></div>
+        <div><p class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="meatEyebrow">DIN ACEEAȘI VITRINĂ</span></p><h2 id="meat-title" data-i18n="meatTitle">Alte <em>specialități.</em></h2><p class="meat-intro" data-i18n="meatIntro">Specialități din carne selectate pentru vitrina companiei.</p></div>
         <div class="meat-arrows"><button class="small-arrow glass-inset" type="button" data-scroll-meat="-1" aria-label="Derulează produsele înapoi">‹</button><button class="small-arrow glass-inset" type="button" data-scroll-meat="1" aria-label="Derulează produsele înainte">›</button></div>
       </div>
       <div class="meat-viewport" id="meat-viewport"><div class="meat-track" id="meat-track"></div></div>
@@ -101,16 +91,5 @@
   </main>
 
   <footer class="footer page-wrap"><a class="footer-brand" href="#top">VATRA<span>®</span></a><p data-i18n="footerCopy">Vitrină vizuală · Shawarma și specialități din carne</p><span class="footer-year">VATRA <span>·</span> SHAWARMA ATELIER</span></footer>
-
-  <dialog class="product-dialog glass" id="product-dialog">
-    <form id="meat-form">
-      <div class="dialog-head"><div><p class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="dialogEyebrow">PRODUS NOU</span></p><h2 id="dialog-title" data-i18n="dialogTitle">Adaugă în vitrină</h2></div><button class="dialog-close glass-inset" type="button" id="dialog-close" aria-label="Închide">×</button></div>
-      <label class="field"><span data-i18n="fieldName">Numele modelului</span><input id="meat-name" name="name" type="text" maxlength="70" required autocomplete="off"></label>
-      <label class="field"><span data-i18n="fieldDescription">Descriere scurtă</span><textarea id="meat-description" name="description" rows="3" maxlength="220"></textarea></label>
-      <label class="field"><span data-i18n="fieldImage">Fotografie PNG (opțional)</span><input id="meat-image" name="image" type="file" accept="image/png,.png"></label>
-      <div class="dialog-actions"><button class="glass-pill dialog-cancel" type="button" id="dialog-cancel" data-i18n="cancel">Anulează</button><button class="solid-pill" type="submit" data-i18n="saveProduct">Salvează produsul</button></div>
-    </form>
-  </dialog>
-  <div class="toast glass" id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
