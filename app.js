@@ -135,17 +135,7 @@ function saveModels() { saveJSON('vatra-shawarma-models', models); }
 function getAsset(model) {
   const local = localAssets.get(model.id);
   if (local) return local;
-  if (model.id === 'shawarma-10') return { url: './assets/shawarma-10.glb', kind: 'model', bundled: true };
-  if (model.id === 'shawarma-09') return { url: './assets/shawarma-09.glb', kind: 'model', bundled: true };
-  if (model.id === 'shawarma-08') return { url: './assets/shawarma-08.glb', kind: 'model', bundled: true };
   if (model.id === 'shawarma-07') return { url: './assets/shawarma-07.glb', kind: 'model', bundled: true };
-  if (model.id === 'shawarma-06') return { url: './assets/shawarma-06.glb', kind: 'model', bundled: true };
-  if (model.id === 'shawarma-05') return { url: './assets/shawarma-05.glb', kind: 'model', bundled: true };
-  if (model.id === 'shawarma-04') return { url: './assets/shawarma-04.glb', kind: 'model', bundled: true };
-  if (model.id === 'shawarma-03') return { url: './assets/shawarma-03.glb', kind: 'model', bundled: true };
-  if (model.id === 'shawarma-02') return { url: './assets/shawarma-02.glb', kind: 'model', bundled: true };
-  if (model.id === 'shawarma-01') return { url: './assets/shawarma-01.glb', kind: 'model', bundled: true };
-
   return null;
 }
 function showToast(message) {
@@ -211,7 +201,7 @@ function renderCardContent(model, active) {
   let visual = `<div class="cover-art"><span class="cover-mark" aria-hidden="true">V</span><span class="cover-hint">${escapeHTML(t('photoHint'))}</span></div>`;
   if (asset?.kind === 'model' && active) {
     const viewerClass = model.isRotisserie ? ' class="rotisserie-model-viewer"' : '';
-    const rotationAttrs = model.isRotisserie ? ' auto-rotate auto-rotate-delay="0" rotation-per-second="13deg"' : '';
+    const rotationAttrs = model.isRotisserie ? ' auto-rotate auto-rotate-delay="0" rotation-per-second="13deg" camera-orbit="auto auto 82%"' : '';
     visual += `<model-viewer${viewerClass} src="${escapeHTML(asset.url)}" alt="${escapeHTML(model.name)}"${rotationAttrs} shadow-intensity=".55" exposure=".9" interaction-prompt="none" loading="eager" touch-action="pan-y"></model-viewer>`;
   } else if (asset?.kind === 'photo') {
     visual += `<img class="cover-photo" src="${escapeHTML(asset.url)}" alt="${escapeHTML(model.name)}">`;
@@ -246,6 +236,15 @@ function renderCarousel() {
     if (card.dataset.contentSignature !== contentSignature) {
       card.innerHTML = renderCardContent(model, active);
       card.dataset.contentSignature = contentSignature;
+      const viewer = card.querySelector('model-viewer');
+      if (viewer) {
+        viewer.addEventListener('load', () => {
+          const orbit = viewer.getCameraOrbit();
+          if (Number.isFinite(orbit.radius)) {
+            viewer.cameraOrbit = `${orbit.theta}rad ${orbit.phi}rad ${orbit.radius}m`;
+          }
+        }, { once: true });
+      }
     }
     if (isNew) el.track.append(card);
   });
