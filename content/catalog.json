@@ -119,5 +119,40 @@
       "description": {},
       "imageFile": "/assets/uploads/222-IMG_2643.jpg"
     }
+  ],
+  "productCategories": [
+    {
+      "title": {
+        "ro": "Carne tocat",
+        "en": "New category"
+      },
+      "description": {},
+      "visible": true,
+      "products": [
+        {
+          "name": {
+            "ro": "a",
+            "en": "a"
+          },
+          "description": {}
+        },
+        {
+          "name": {
+            "ro": "b",
+            "en": "b"
+          },
+          "description": {}
+        }
+      ]
+    },
+    {
+      "title": {
+        "ro": "Categorie nouă",
+        "en": "New category"
+      },
+      "description": {},
+      "visible": true,
+      "products": []
+    }
   ]
 }
