@@ -39,6 +39,22 @@
       },
       "modelFile": "/assets/uploads/shawarma-02.glb",
       "isRotisserie": false
+    },
+    {
+      "name": {
+        "ro": "Shaorma Berbecut 100% ",
+        "en": "Shaorma Lamb 100% "
+      },
+      "description": {
+        "ro": "65 Lei ",
+        "en": "65 Lei "
+      },
+      "ovenNotes": {
+        "ro": "cccc",
+        "en": "vbbbb"
+      },
+      "modelFile": "/assets/uploads/shawarma-09.glb",
+      "isRotisserie": false
     }
   ],
   "meatProducts": [
