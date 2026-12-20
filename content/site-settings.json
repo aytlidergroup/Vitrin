@@ -1,0 +1,21 @@
+{
+  "brandLogo": "/assets/uploads/LOGO2.png",
+  "headerVisible": true,
+  "brandMarkVisible": true,
+  "languageSwitchVisible": true,
+  "themeToggleVisible": true,
+  "hero": {
+    "visible": false
+  },
+  "shawarmaSection": {
+    "visible": false,
+    "detailsVisible": false
+  },
+  "meatSection": {
+    "visible": false,
+    "footerNoteVisible": false
+  },
+  "footer": {
+    "visible": false
+  }
+}
