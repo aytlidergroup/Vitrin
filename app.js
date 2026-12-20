@@ -92,7 +92,7 @@ const SITE_DEFAULTS = {
     visible: true, eyebrow: { ro: COPY.ro.carouselEyebrow, en: COPY.en.carouselEyebrow },
     titleLead: { ro: 'Alege-ți ', en: 'Meet your ' }, titleAccent: { ro: 'favorita.', en: 'favourite.' },
     help: { ro: COPY.ro.carouselHelp, en: COPY.en.carouselHelp }, detailsVisible: true,
-    modelSize: 85, modelVerticalOffset: -18
+    modelSize: 85, modelVerticalOffset: -18, modelCameraAzimuth: 0, modelCameraElevation: 80
   },
   meatSection: {
     visible: true, eyebrow: { ro: COPY.ro.meatEyebrow, en: COPY.en.meatEyebrow },
@@ -253,6 +253,10 @@ function applySiteSettings() {
   const modelOffset = Number(shawarma.modelVerticalOffset);
   document.documentElement.style.setProperty('--shawarma-model-offset', `${Math.max(-80, Math.min(80, Number.isFinite(modelOffset) ? modelOffset : SITE_DEFAULTS.shawarmaSection.modelVerticalOffset))}px`);
   document.documentElement.dataset.shawarmaModelSize = String(Math.max(60, Math.min(120, Number.isFinite(modelSize) ? modelSize : SITE_DEFAULTS.shawarmaSection.modelSize)));
+  const azimuth = Number(shawarma.modelCameraAzimuth);
+  const elevation = Number(shawarma.modelCameraElevation);
+  document.documentElement.dataset.shawarmaCameraAzimuth = String(Math.max(-180, Math.min(180, Number.isFinite(azimuth) ? azimuth : SITE_DEFAULTS.shawarmaSection.modelCameraAzimuth)));
+  document.documentElement.dataset.shawarmaCameraElevation = String(Math.max(60, Math.min(120, Number.isFinite(elevation) ? elevation : SITE_DEFAULTS.shawarmaSection.modelCameraElevation)));
   putText('[data-i18n="meatEyebrow"]', meat.eyebrow || SITE_DEFAULTS.meatSection.eyebrow);
   putText('#meat-title-lead', meat.titleLead || SITE_DEFAULTS.meatSection.titleLead);
   putText('#meat-title-accent', meat.titleAccent || SITE_DEFAULTS.meatSection.titleAccent);
@@ -317,7 +321,12 @@ function renderCardContent(model, active, index) {
   const name = nameOf(model, `Shawarma ${String(index + 1).padStart(2, '0')}`);
   if (!asset) return '';
   if (asset?.kind === 'model' && active) {
-    const rotationAttrs = ' auto-rotate auto-rotate-delay="0" rotation-per-second="13deg" camera-orbit="auto auto 82%"';
+    const settings = siteSettings.shawarmaSection || SITE_DEFAULTS.shawarmaSection;
+    const azimuth = Number(settings.modelCameraAzimuth);
+    const elevation = Number(settings.modelCameraElevation);
+    const cameraAzimuth = Math.max(-180, Math.min(180, Number.isFinite(azimuth) ? azimuth : SITE_DEFAULTS.shawarmaSection.modelCameraAzimuth));
+    const cameraElevation = Math.max(60, Math.min(120, Number.isFinite(elevation) ? elevation : SITE_DEFAULTS.shawarmaSection.modelCameraElevation));
+    const rotationAttrs = ` auto-rotate auto-rotate-delay="0" rotation-per-second="13deg" camera-orbit="${cameraAzimuth}deg ${cameraElevation}deg 82%"`;
     const viewerClass = ` class="shawarma-model-viewer${model.isRotisserie ? ' rotisserie-model-viewer' : ''}"`;
     return `<model-viewer${viewerClass} src="${escapeHTML(asset.url)}" alt="${escapeHTML(name)}"${rotationAttrs} shadow-intensity=".55" exposure=".9" interaction-prompt="none" loading="eager" touch-action="pan-y"></model-viewer>`;
   }
@@ -391,7 +400,11 @@ function renderCarousel() {
           if (Number.isFinite(orbit.radius)) {
             const configuredSize = Number(siteSettings.shawarmaSection?.modelSize);
             const modelSize = Math.max(60, Math.min(120, Number.isFinite(configuredSize) ? configuredSize : SITE_DEFAULTS.shawarmaSection.modelSize));
-            viewer.cameraOrbit = `${orbit.theta}rad ${orbit.phi}rad ${orbit.radius * (100 / modelSize)}m`;
+            const configuredAzimuth = Number(siteSettings.shawarmaSection?.modelCameraAzimuth);
+            const configuredElevation = Number(siteSettings.shawarmaSection?.modelCameraElevation);
+            const azimuth = Math.max(-180, Math.min(180, Number.isFinite(configuredAzimuth) ? configuredAzimuth : SITE_DEFAULTS.shawarmaSection.modelCameraAzimuth));
+            const elevation = Math.max(60, Math.min(120, Number.isFinite(configuredElevation) ? configuredElevation : SITE_DEFAULTS.shawarmaSection.modelCameraElevation));
+            viewer.cameraOrbit = `${azimuth}deg ${elevation}deg ${orbit.radius * (100 / modelSize)}m`;
           }
         } catch { /* Keep the viewer's default orbit if the model has not loaded yet. */ }
       }, { once: true });
