@@ -1,39 +1,4 @@
 {
-  "pageTitle": {
-    "ro": "VATRA — Vitrina companiei",
-    "en": "VATRA — Company showcase"
-  },
-  "metaDescription": {
-    "ro": "O vitrină vizuală pentru shawarma și specialități din carne.",
-    "en": "A visual showcase for shawarma and meat specialties."
-  },
-  "brandName": "VATRA",
-  "brandTagline": {
-    "ro": "SHAWARMA ATELIER",
-    "en": "SHAWARMA ATELIER"
-  },
-  "brandLogo": "",
-  "brandMarkVisible": true,
-  "languageSwitchVisible": true,
-  "themeToggleVisible": true,
-  "navLinks": [
-    {
-      "label": {
-        "ro": "Shawarma",
-        "en": "Shawarma"
-      },
-      "target": "#shawarma",
-      "visible": true
-    },
-    {
-      "label": {
-        "ro": "Alte specialități",
-        "en": "Meat specialties"
-      },
-      "target": "#meat",
-      "visible": true
-    }
-  ],
   "hero": {
     "visible": true,
     "eyebrow": {
@@ -57,6 +22,41 @@
       "en": "The story begins at the rotisserie."
     }
   },
+  "pageTitle": {
+    "ro": "Ayt Halal Meat Provider SRL",
+    "en": "Ayt Halal Meat Provider SRL"
+  },
+  "metaDescription": {
+    "ro": "O vitrină vizuală pentru shawarma și specialități din carne.",
+    "en": "A visual showcase for shawarma and meat specialties."
+  },
+  "brandName": "Ayt Halal",
+  "brandTagline": {
+    "ro": "carne Primum",
+    "en": "premium Meat"
+  },
+  "brandLogo": "",
+  "brandMarkVisible": true,
+  "languageSwitchVisible": true,
+  "themeToggleVisible": true,
+  "navLinks": [
+    {
+      "label": {
+        "ro": "Shawarma",
+        "en": "Shawarma"
+      },
+      "target": "#shawarma",
+      "visible": true
+    },
+    {
+      "label": {
+        "ro": "Alte specialități",
+        "en": "Meat specialties"
+      },
+      "target": "#meat",
+      "visible": true
+    }
+  ],
   "shawarmaSection": {
     "visible": true,
     "eyebrow": {
