@@ -1,12 +1,17 @@
 {
   "siteSettings": {
-    "pageTitle": {},
+    "pageTitle": {
+      "ro": "AYT HALAL MEAT PROVIDER SRL",
+      "en": "AYT HALAL MEAT PROVIDER SRL"
+    },
     "metaDescription": {},
+    "brandName": "AYT HALAL",
     "brandTagline": {},
-    "headerVisible": false,
-    "brandMarkVisible": false,
-    "languageSwitchVisible": false,
-    "themeToggleVisible": false,
+    "brandLogo": "/assets/uploads/LOGO2.png",
+    "headerVisible": true,
+    "brandMarkVisible": true,
+    "languageSwitchVisible": true,
+    "themeToggleVisible": true,
     "navLinks": [],
     "hero": {
       "visible": false,
