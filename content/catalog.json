@@ -67,7 +67,7 @@
         "ro": "333",
         "en": "333"
       },
-      "modelFile": "/assets/uploads/shawarma-07.glb",
+      "modelFile": "/assets/uploads/shawarma-01.glb",
       "isRotisserie": true
     },
     {
@@ -98,7 +98,56 @@
         "ro": "cccc",
         "en": "vbbbb"
       },
+      "modelFile": "/assets/uploads/shawarma-03.glb",
+      "isRotisserie": false
+    },
+    {
+      "name": {},
+      "description": {},
+      "ovenNotes": {},
+      "modelFile": "/assets/uploads/shawarma-04.glb",
+      "isRotisserie": false
+    },
+    {
+      "name": {},
+      "description": {},
+      "ovenNotes": {},
+      "modelFile": "/assets/uploads/shawarma-05.glb",
+      "isRotisserie": false
+    },
+    {
+      "name": {},
+      "description": {},
+      "ovenNotes": {},
+      "modelFile": "/assets/uploads/shawarma-06.glb",
+      "isRotisserie": false
+    },
+    {
+      "name": {},
+      "description": {},
+      "ovenNotes": {},
+      "modelFile": "/assets/uploads/shawarma-07.glb",
+      "isRotisserie": false
+    },
+    {
+      "name": {},
+      "description": {},
+      "ovenNotes": {},
+      "modelFile": "/assets/uploads/shawarma-08.glb",
+      "isRotisserie": false
+    },
+    {
+      "name": {},
+      "description": {},
+      "ovenNotes": {},
       "modelFile": "/assets/uploads/shawarma-09.glb",
+      "isRotisserie": false
+    },
+    {
+      "name": {},
+      "description": {},
+      "ovenNotes": {},
+      "modelFile": "/assets/uploads/shawarma-10.glb",
       "isRotisserie": false
     }
   ],
