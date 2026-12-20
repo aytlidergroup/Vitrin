@@ -102,24 +102,7 @@
       "isRotisserie": false
     }
   ],
-  "meatProducts": [
-    {
-      "name": {
-        "ro": "carne",
-        "en": "Meat"
-      },
-      "description": {},
-      "imageFile": "/assets/uploads/336-Lean-Mutton-leg-block-shank-off-editada-.jpg"
-    },
-    {
-      "name": {
-        "ro": "Carnati Vita Oaie",
-        "en": "Carnati Vita Oaie"
-      },
-      "description": {},
-      "imageFile": "/assets/uploads/222-IMG_2643.jpg"
-    }
-  ],
+  "meatProducts": [],
   "productCategories": [
     {
       "title": {
@@ -147,12 +130,34 @@
     },
     {
       "title": {
-        "ro": "Categorie nouă",
-        "en": "New category"
+        "ro": "Carne tocat ",
+        "en": "Meat"
       },
       "description": {},
       "visible": true,
-      "products": []
+      "products": [
+        {
+          "name": {
+            "ro": "Pulpa",
+            "en": "New product"
+          },
+          "description": {}
+        },
+        {
+          "name": {
+            "ro": "Piept",
+            "en": "New product"
+          },
+          "description": {}
+        },
+        {
+          "name": {
+            "ro": "Rasol",
+            "en": "New product"
+          },
+          "description": {}
+        }
+      ]
     }
   ]
 }
