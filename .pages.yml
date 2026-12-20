@@ -68,6 +68,14 @@ content:
           - { name: titleAccent, label: قسمت رنگی عنوان — دو زبان, component: bilingual }
           - { name: help, label: راهنمای کوتاه اسلایدر — دو زبان, component: bilingual }
           - { name: detailsVisible, label: نمایش کادر نام و توضیحات زیر شاورما, type: boolean }
+          - name: modelSize
+            label: اندازهٔ شاورمای سه‌بعدی — مقدار پیشنهادی 85؛ عدد کمتر یعنی کوچک‌تر (محدودهٔ امن 60 تا 120)
+            type: number
+            default: 85
+          - name: modelVerticalOffset
+            label: بالا یا پایین بردن شاورما به پیکسل — مقدار پیشنهادی ‎-18؛ عدد منفی یعنی بالاتر (محدودهٔ امن ‎-80 تا 80)
+            type: number
+            default: -18
       - name: meatSection
         label: بخش محصولات گوشتی دیگر
         type: object

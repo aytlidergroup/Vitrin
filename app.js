@@ -91,7 +91,8 @@ const SITE_DEFAULTS = {
   shawarmaSection: {
     visible: true, eyebrow: { ro: COPY.ro.carouselEyebrow, en: COPY.en.carouselEyebrow },
     titleLead: { ro: 'Alege-ți ', en: 'Meet your ' }, titleAccent: { ro: 'favorita.', en: 'favourite.' },
-    help: { ro: COPY.ro.carouselHelp, en: COPY.en.carouselHelp }, detailsVisible: true
+    help: { ro: COPY.ro.carouselHelp, en: COPY.en.carouselHelp }, detailsVisible: true,
+    modelSize: 85, modelVerticalOffset: -18
   },
   meatSection: {
     visible: true, eyebrow: { ro: COPY.ro.meatEyebrow, en: COPY.en.meatEyebrow },
@@ -248,6 +249,10 @@ function applySiteSettings() {
   putText('#shawarma-title-lead', shawarma.titleLead || SITE_DEFAULTS.shawarmaSection.titleLead);
   putText('#shawarma-title-accent', shawarma.titleAccent || SITE_DEFAULTS.shawarmaSection.titleAccent);
   putText('[data-i18n="carouselHelp"]', shawarma.help || SITE_DEFAULTS.shawarmaSection.help);
+  const modelSize = Number(shawarma.modelSize);
+  const modelOffset = Number(shawarma.modelVerticalOffset);
+  document.documentElement.style.setProperty('--shawarma-model-offset', `${Math.max(-80, Math.min(80, Number.isFinite(modelOffset) ? modelOffset : SITE_DEFAULTS.shawarmaSection.modelVerticalOffset))}px`);
+  document.documentElement.dataset.shawarmaModelSize = String(Math.max(60, Math.min(120, Number.isFinite(modelSize) ? modelSize : SITE_DEFAULTS.shawarmaSection.modelSize)));
   putText('[data-i18n="meatEyebrow"]', meat.eyebrow || SITE_DEFAULTS.meatSection.eyebrow);
   putText('#meat-title-lead', meat.titleLead || SITE_DEFAULTS.meatSection.titleLead);
   putText('#meat-title-accent', meat.titleAccent || SITE_DEFAULTS.meatSection.titleAccent);
@@ -313,7 +318,7 @@ function renderCardContent(model, active, index) {
   if (!asset) return '';
   if (asset?.kind === 'model' && active) {
     const rotationAttrs = ' auto-rotate auto-rotate-delay="0" rotation-per-second="13deg" camera-orbit="auto auto 82%"';
-    const viewerClass = model.isRotisserie ? ' class="rotisserie-model-viewer"' : '';
+    const viewerClass = ` class="shawarma-model-viewer${model.isRotisserie ? ' rotisserie-model-viewer' : ''}"`;
     return `<model-viewer${viewerClass} src="${escapeHTML(asset.url)}" alt="${escapeHTML(name)}"${rotationAttrs} shadow-intensity=".55" exposure=".9" interaction-prompt="none" loading="eager" touch-action="pan-y"></model-viewer>`;
   }
   if (asset?.kind === 'photo') return `<img class="cover-photo" src="${escapeHTML(asset.url)}" alt="${escapeHTML(name)}">`;
@@ -383,7 +388,11 @@ function renderCarousel() {
       if (viewer) viewer.addEventListener('load', () => {
         try {
           const orbit = viewer.getCameraOrbit();
-          if (Number.isFinite(orbit.radius)) viewer.cameraOrbit = `${orbit.theta}rad ${orbit.phi}rad ${orbit.radius}m`;
+          if (Number.isFinite(orbit.radius)) {
+            const configuredSize = Number(siteSettings.shawarmaSection?.modelSize);
+            const modelSize = Math.max(60, Math.min(120, Number.isFinite(configuredSize) ? configuredSize : SITE_DEFAULTS.shawarmaSection.modelSize));
+            viewer.cameraOrbit = `${orbit.theta}rad ${orbit.phi}rad ${orbit.radius * (100 / modelSize)}m`;
+          }
         } catch { /* Keep the viewer's default orbit if the model has not loaded yet. */ }
       }, { once: true });
     }
