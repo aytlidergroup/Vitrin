@@ -1,0 +1,120 @@
+media:
+  input: assets/uploads
+  output: /assets/uploads
+
+content:
+  - name: catalog
+    label: محتوای ویترین VATRA
+    type: file
+    path: content/catalog.json
+    fields:
+      - name: siteText
+        label: متن‌های صفحه
+        type: object
+        fields:
+          - name: heroLine1
+            label: تیتر اصلی — خط اول
+            type: object
+            fields:
+              - { name: ro, label: رومانیایی, type: string }
+              - { name: en, label: انگلیسی, type: string }
+          - name: heroLine2
+            label: تیتر اصلی — خط دوم
+            type: object
+            fields:
+              - { name: ro, label: رومانیایی, type: string }
+              - { name: en, label: انگلیسی, type: string }
+          - name: heroDescription
+            label: توضیح زیر تیتر
+            type: object
+            fields:
+              - { name: ro, label: رومانیایی, type: text }
+              - { name: en, label: انگلیسی, type: text }
+          - name: heroNote
+            label: جملهٔ کوتاه زیر تیتر
+            type: object
+            fields:
+              - { name: ro, label: رومانیایی, type: string }
+              - { name: en, label: انگلیسی, type: string }
+          - name: shawarmaHelp
+            label: راهنمای اسلاید شاورما
+            type: object
+            fields:
+              - { name: ro, label: رومانیایی, type: text }
+              - { name: en, label: انگلیسی, type: text }
+          - name: meatIntro
+            label: توضیح بخش محصولات گوشتی
+            type: object
+            fields:
+              - { name: ro, label: رومانیایی, type: text }
+              - { name: en, label: انگلیسی, type: text }
+          - name: footerCopy
+            label: متن پایین صفحه
+            type: object
+            fields:
+              - { name: ro, label: رومانیایی, type: string }
+              - { name: en, label: انگلیسی, type: string }
+
+      - name: shawarma
+        label: اسلایدهای شاورما
+        type: object
+        list: true
+        fields:
+          - name: name
+            label: نام اسلاید
+            type: object
+            fields:
+              - { name: ro, label: نام رومانیایی, type: string, required: true }
+              - { name: en, label: نام انگلیسی, type: string, required: true }
+          - name: description
+            label: توضیح محصول
+            type: object
+            fields:
+              - { name: ro, label: توضیح رومانیایی, type: text }
+              - { name: en, label: توضیح انگلیسی, type: text }
+          - name: ovenNotes
+            label: مشخصات یا توضیحات تکمیلی
+            type: object
+            fields:
+              - { name: ro, label: رومانیایی, type: text }
+              - { name: en, label: انگلیسی, type: text }
+          - name: imageFile
+            label: عکس اسلاید (PNG/JPG/WebP)
+            type: image
+            options:
+              extensions: [png, jpg, jpeg, webp]
+          - name: modelFile
+            label: مدل سه‌بعدی چرخان (اختیاری، GLB)
+            type: file
+            options:
+              extensions: [glb]
+          - name: isRotisserie
+            label: روی فر نمایش داده شود
+            type: boolean
+
+      - name: meatProducts
+        label: محصولات گوشتی دیگر
+        type: object
+        list: true
+        fields:
+          - name: name
+            label: نام محصول
+            type: object
+            fields:
+              - { name: ro, label: نام رومانیایی, type: string, required: true }
+              - { name: en, label: نام انگلیسی, type: string, required: true }
+          - name: description
+            label: توضیح محصول
+            type: object
+            fields:
+              - { name: ro, label: توضیح رومانیایی, type: text }
+              - { name: en, label: توضیح انگلیسی, type: text }
+          - name: imageFile
+            label: عکس محصول (PNG/JPG/WebP)
+            type: image
+            options:
+              extensions: [png, jpg, jpeg, webp]
+
+settings:
+  content:
+    merge: true
