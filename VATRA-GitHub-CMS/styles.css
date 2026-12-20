@@ -46,3 +46,7 @@
 @media(max-width:620px){.main-nav>div{gap:10px}.custom-section{padding-top:10px;padding-bottom:28px}.custom-section-card{gap:10px;border-radius:22px}.custom-section-image{max-height:300px;border-radius:16px}}
 .brand-logo-image{width:35px;height:35px;flex:0 0 35px;object-fit:contain;border-radius:8px}
 @media(max-width:620px){.brand-logo-image{width:28px;height:28px;flex-basis:28px}}
+.change-model-button{flex:0 0 auto;min-height:40px;padding-inline:18px;font-size:9px}
+.meat-cover{border:0;background:transparent}
+.meat-cover::after{display:none}
+@media(max-width:620px){.change-model-button{min-height:36px;padding-inline:12px;font-size:7px}}
