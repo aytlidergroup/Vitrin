@@ -1,0 +1,29 @@
+{
+  "shawarma": [
+    {
+      "name": {
+        "ro": "Shaorma 100 % Felii",
+        "en": "Shaorma 100 % Meat "
+      },
+      "description": {
+        "ro": "xxx",
+        "en": "xxxx"
+      },
+      "ovenNotes": {
+        "ro": "333",
+        "en": "333"
+      },
+      "modelFile": "/assets/uploads/shawarma-07.glb",
+      "isRotisserie": true
+    }
+  ],
+  "meatProducts": [
+    {
+      "name": {
+        "ro": "carne",
+        "en": "Meat"
+      },
+      "imageFile": "/assets/uploads/336-Lean-Mutton-leg-block-shank-off-editada-.jpg"
+    }
+  ]
+}
