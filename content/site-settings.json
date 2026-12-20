@@ -35,7 +35,7 @@
     "ro": "carne Primum",
     "en": "premium Meat"
   },
-  "brandLogo": "",
+  "brandLogo": "/assets/uploads/LOGO2.png",
   "brandMarkVisible": true,
   "languageSwitchVisible": true,
   "themeToggleVisible": true,
