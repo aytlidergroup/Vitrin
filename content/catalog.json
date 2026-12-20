@@ -1,4 +1,13 @@
 {
+  "siteText": {
+    "heroLine1": {},
+    "heroLine2": {},
+    "heroDescription": {},
+    "heroNote": {},
+    "shawarmaHelp": {},
+    "meatIntro": {},
+    "footerCopy": {}
+  },
   "shawarma": [
     {
       "name": {
@@ -15,6 +24,21 @@
       },
       "modelFile": "/assets/uploads/shawarma-07.glb",
       "isRotisserie": true
+    },
+    {
+      "name": {
+        "ro": "Shaorma 50% pui",
+        "en": "Shaorma 50% Chiken"
+      },
+      "description": {
+        "ro": "26.5 Lei",
+        "en": "26.5 Lei"
+      },
+      "ovenNotes": {
+        "ro": "Pulpa Pui Piept Pui"
+      },
+      "modelFile": "/assets/uploads/shawarma-02.glb",
+      "isRotisserie": false
     }
   ],
   "meatProducts": [
@@ -23,6 +47,7 @@
         "ro": "carne",
         "en": "Meat"
       },
+      "description": {},
       "imageFile": "/assets/uploads/336-Lean-Mutton-leg-block-shank-off-editada-.jpg"
     }
   ]
