@@ -58,3 +58,24 @@
 .category-empty{margin:3px;color:var(--muted);font-size:9px}
 .product-category .meat-viewport{padding-top:4px}
 @media(max-width:620px){#product-categories{gap:16px;margin-top:2px}.product-category{padding-top:10px}.product-category-heading{align-items:center;gap:9px}.product-category-heading h3{font-size:28px}.product-category-heading p{font-size:8px}.category-empty{font-size:8px}}
+html{scroll-padding-top:34px}
+body.is-loading{visibility:hidden;opacity:0;pointer-events:none}
+body.is-ready{visibility:visible;opacity:1;transition:opacity .24s ease}
+.footer{display:grid;grid-template-columns:auto minmax(150px,1fr) auto;grid-template-areas:"brand nav controls" "copy copy stamp";align-items:center;gap:12px 20px;min-height:112px;padding-block:18px}
+.footer-branding{grid-area:brand;display:flex;align-items:center;gap:10px}
+.footer-brand{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.footer-brand strong{color:var(--ink);font-size:11px;font-weight:800;letter-spacing:.22em}
+.footer-brand .footer-reg{color:var(--accent);font-size:8px;vertical-align:top}
+.footer-tagline{color:var(--muted);font-size:7px;font-weight:700;letter-spacing:.14em;white-space:nowrap}
+.footer .main-nav{grid-area:nav;justify-content:center;gap:20px;margin:0}
+.footer .main-nav>div{gap:20px}
+.footer .main-nav a{font-size:9px}
+.footer-controls{grid-area:controls;display:flex;align-items:center;gap:9px}
+.footer-controls .language-switch{height:34px}
+.footer-controls .language-button{height:27px}
+.footer-controls .theme-toggle{width:34px;height:34px}
+.footer p{grid-area:copy;justify-self:start}
+.footer-year{grid-area:stamp;justify-self:end}
+@media(max-width:900px){.footer{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"brand controls" "nav nav" "copy stamp"}.footer .main-nav{justify-content:flex-start}.footer-tagline{font-size:6px}}
+@media(max-width:620px){html{scroll-padding-top:24px}.footer{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"brand controls" "nav nav" "copy copy" "stamp stamp";gap:13px 10px;min-height:0}.footer-branding{gap:7px}.footer-tagline{white-space:normal}.footer .main-nav{width:100%}.footer .main-nav>div{flex-wrap:wrap;gap:10px}.footer .main-nav a{font-size:8px}.footer-controls{gap:6px}.footer-controls .language-button{min-width:27px;font-size:7px}.footer p{width:100%;font-size:7px}.footer-year{justify-self:start;font-size:6px}}
+@media(prefers-reduced-motion:reduce){body.is-ready{transition:none}}

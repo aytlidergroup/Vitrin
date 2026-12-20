@@ -22,30 +22,27 @@ content:
         label: توضیح کوتاه برای موتور جست‌وجو — دو زبان
         component: bilingual
       - name: brandName
-        label: نام برند در هدر
+        label: نام برند در پایین صفحه
         type: string
       - name: brandTagline
-        label: نوشتهٔ کوچک کنار نام برند — دو زبان
+        label: نوشتهٔ کوچک زیر نام برند — دو زبان
         component: bilingual
       - name: brandLogo
-        label: لوگوی تصویری (اختیاری)
+        label: لوگوی تصویری پایین صفحه (اختیاری)
         type: image
         options:
           extensions: [png, jpg, jpeg, webp, svg]
-      - name: headerVisible
-        label: روشن/خاموش کردن هدر
-        type: boolean
       - name: brandMarkVisible
-        label: نمایش نشان کنار نام برند
+        label: نمایش لوگوی تصویری پایین صفحه
         type: boolean
       - name: languageSwitchVisible
-        label: نمایش کلید رومانیایی / انگلیسی
+        label: نمایش کلید زبان در پایین صفحه
         type: boolean
       - name: themeToggleVisible
-        label: نمایش کلید حالت روشن / تاریک
+        label: نمایش کلید حالت روشن / تاریک در پایین صفحه
         type: boolean
       - name: navLinks
-        label: لینک‌های منوی بالا — افزودن، حذف یا مرتب‌کردن
+        label: لینک‌های منو در پایین صفحه — افزودن، حذف یا مرتب‌کردن
         type: object
         list:
           collapsible:
@@ -96,7 +93,6 @@ content:
         type: object
         fields:
           - { name: visible, label: نمایش فوتر, type: boolean }
-          - { name: brandName, label: نام برند در فوتر, type: string }
           - { name: copy, label: متن فوتر — دو زبان, component: bilingual }
           - { name: stamp, label: نوشتهٔ پایانی فوتر — دو زبان, component: bilingual }
       - name: customSections

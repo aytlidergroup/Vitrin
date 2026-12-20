@@ -1,19 +1,18 @@
 {
   "pageTitle": {
-    "ro": "AYT HALAL MEAT PROVIDER SRL",
-    "en": "AYT HALAL MEAT PROVIDER SRL"
+    "ro": "VATRA — Vitrina companiei",
+    "en": "VATRA — Company showcase"
   },
   "metaDescription": {
     "ro": "O vitrină vizuală pentru shawarma și specialități din carne.",
     "en": "A visual showcase for shawarma and meat specialties."
   },
-  "brandName": "AYT HALAL",
+  "brandName": "VATRA",
   "brandTagline": {
-    "ro": "Carne Premium ",
-    "en": "Premium Meat"
+    "ro": "SHAWARMA ATELIER",
+    "en": "SHAWARMA ATELIER"
   },
-  "brandLogo": "/assets/uploads/Ayt-Halal-web-logo.png",
-  "headerVisible": true,
+  "brandLogo": "",
   "brandMarkVisible": true,
   "languageSwitchVisible": true,
   "themeToggleVisible": true,
@@ -100,7 +99,6 @@
   },
   "footer": {
     "visible": true,
-    "brandName": "VATRA",
     "copy": {
       "ro": "Vitrină vizuală · Shawarma și specialități din carne",
       "en": "Visual showcase · Shawarma and meat specialties"

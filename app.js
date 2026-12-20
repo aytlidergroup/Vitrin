@@ -77,7 +77,7 @@ const SITE_DEFAULTS = {
     en: 'A visual showcase for shawarma and meat specialties.'
   },
   brandName: 'VATRA', brandTagline: { ro: 'SHAWARMA ATELIER', en: 'SHAWARMA ATELIER' },
-  headerVisible: true, brandMarkVisible: true, languageSwitchVisible: true, themeToggleVisible: true,
+  brandMarkVisible: true, languageSwitchVisible: true, themeToggleVisible: true,
   navLinks: [
     { label: { ro: 'Shawarma', en: 'Shawarma' }, target: '#shawarma', visible: true },
     { label: { ro: 'Alte specialități', en: 'Meat specialties' }, target: '#meat', visible: true }
@@ -99,7 +99,7 @@ const SITE_DEFAULTS = {
     description: { ro: COPY.ro.meatIntro, en: COPY.en.meatIntro }, footerNoteVisible: true
   },
   footer: {
-    visible: true, brandName: 'VATRA',
+    visible: true,
     copy: { ro: COPY.ro.footerCopy, en: COPY.en.footerCopy },
     stamp: { ro: 'VATRA · SHAWARMA ATELIER', en: 'VATRA · SHAWARMA ATELIER' }
   },
@@ -204,7 +204,7 @@ function safeSectionId(value, fallback = 'section') {
 function safeHref(value) {
   const href = String(value || '').trim();
   if (/^#[a-zA-Z][\w-]*$/.test(href) || /^https:\/\//i.test(href)) return href;
-  return '#site-header';
+  return '#hero-section';
 }
 function putText(selector, value) {
   const node = $(selector);
@@ -252,12 +252,9 @@ function applySiteSettings() {
   putText('#meat-title-accent', meat.titleAccent || SITE_DEFAULTS.meatSection.titleAccent);
   putText('[data-i18n="meatIntro"]', meat.description || SITE_DEFAULTS.meatSection.description);
   putText('[data-i18n="footerCopy"]', footer.copy || siteText.footerCopy || SITE_DEFAULTS.footer.copy);
-  const footerBrand = $('#footer-brand');
-  if (footerBrand) footerBrand.innerHTML = `${escapeHTML(textOf(footer.brandName) || textOf(settings.brandName) || SITE_DEFAULTS.footer.brandName)}<span>®</span>`;
+  putText('#footer-brand-name', textOf(settings.brandName) || SITE_DEFAULTS.brandName);
   putText('#footer-stamp', footer.stamp || SITE_DEFAULTS.footer.stamp);
 
-  $('#site-header').hidden = settings.headerVisible === false;
-  $('.brand-mark').hidden = settings.brandMarkVisible === false || Boolean(logoPath);
   $('#language-switch').hidden = settings.languageSwitchVisible === false;
   $('#theme-toggle').hidden = settings.themeToggleVisible === false;
   $('#hero-section').hidden = hero.visible === false;
@@ -272,7 +269,7 @@ function applySiteSettings() {
   navHost.innerHTML = links.filter((item) => item && item.visible !== false).map((item) =>
     `<a href="${escapeHTML(safeHref(item.target))}">${escapeHTML(textOf(item.label))}</a>`
   ).join('');
-  $('#main-nav').hidden = settings.headerVisible === false || !links.some((item) => item && item.visible !== false);
+  $('#main-nav').hidden = !links.some((item) => item && item.visible !== false);
 
   const customHost = $('#custom-sections');
   const sections = Array.isArray(settings.customSections) ? settings.customSections : [];
@@ -489,6 +486,8 @@ async function loadCatalog() {
   }
   selectedIndex = Math.max(0, Math.min(selectedIndex, Math.max(models.length - 1, 0)));
   applyLanguage();
+  document.body.classList.remove('is-loading');
+  document.body.classList.add('is-ready');
 }
 
 // زبان، تم، فلش‌ها و انتخاب کارت‌ها؛ هیچ کنترل ویرایش کاتالوگی در صفحه وجود ندارد.
@@ -549,6 +548,5 @@ el.stage.addEventListener('pointerup', (event) => {
 el.stage.addEventListener('pointercancel', () => { dragStartX = null; });
 
 applyTheme();
-applyLanguage();
 loadCatalog();
 window.addEventListener('resize', () => renderCarousel(), { passive: true });
