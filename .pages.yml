@@ -22,27 +22,27 @@ content:
         label: توضیح کوتاه برای موتور جست‌وجو — دو زبان
         component: bilingual
       - name: brandName
-        label: نام برند در پایین صفحه
+        label: نام برند در هدر
         type: string
       - name: brandTagline
-        label: نوشتهٔ کوچک زیر نام برند — دو زبان
+        label: نوشتهٔ کوچک زیر نام برند در هدر — دو زبان
         component: bilingual
       - name: brandLogo
-        label: لوگوی تصویری پایین صفحه (اختیاری)
+        label: لوگوی تصویری در هدر (اختیاری)
         type: image
         options:
           extensions: [png, jpg, jpeg, webp, svg]
       - name: brandMarkVisible
-        label: نمایش لوگوی تصویری پایین صفحه
+        label: نمایش لوگوی آپلودشده در هدر
         type: boolean
       - name: languageSwitchVisible
-        label: نمایش کلید زبان در پایین صفحه
+        label: نمایش کلید زبان در هدر
         type: boolean
       - name: themeToggleVisible
-        label: نمایش کلید حالت روشن / تاریک در پایین صفحه
+        label: نمایش کلید حالت روشن / تاریک در هدر
         type: boolean
       - name: navLinks
-        label: لینک‌های منو در پایین صفحه — افزودن، حذف یا مرتب‌کردن
+        label: لینک‌های منوی هدر — افزودن، حذف یا مرتب‌کردن
         type: object
         list:
           collapsible:
@@ -58,16 +58,6 @@ content:
           - name: visible
             label: نمایش این لینک
             type: boolean
-      - name: hero
-        label: معرفی بالای صفحه
-        type: object
-        fields:
-          - { name: visible, label: نمایش معرفی, type: boolean }
-          - { name: eyebrow, label: نوشتهٔ کوچک بالای تیتر — دو زبان, component: bilingual }
-          - { name: titleLine1, label: تیتر خط اول — دو زبان, component: bilingual }
-          - { name: titleLine2, label: تیتر خط دوم — دو زبان, component: bilingual }
-          - { name: description, label: توضیح معرفی — دو زبان, component: bilingual }
-          - { name: note, label: جملهٔ کوتاه پایانی — دو زبان, component: bilingual }
       - name: shawarmaSection
         label: بخش اصلی شاورما و اسلایدر
         type: object

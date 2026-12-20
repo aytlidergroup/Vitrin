@@ -79,3 +79,8 @@ body.is-ready{visibility:visible;opacity:1;transition:opacity .24s ease}
 @media(max-width:900px){.footer{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"brand controls" "nav nav" "copy stamp"}.footer .main-nav{justify-content:flex-start}.footer-tagline{font-size:6px}}
 @media(max-width:620px){html{scroll-padding-top:24px}.footer{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"brand controls" "nav nav" "copy copy" "stamp stamp";gap:13px 10px;min-height:0}.footer-branding{gap:7px}.footer-tagline{white-space:normal}.footer .main-nav{width:100%}.footer .main-nav>div{flex-wrap:wrap;gap:10px}.footer .main-nav a{font-size:8px}.footer-controls{gap:6px}.footer-controls .language-button{min-width:27px;font-size:7px}.footer p{width:100%;font-size:7px}.footer-year{justify-self:start;font-size:6px}}
 @media(prefers-reduced-motion:reduce){body.is-ready{transition:none}}
+/* Restore the original sticky logo header; the large intro panel was removed. */
+html{scroll-padding-top:100px}
+.footer{display:flex;grid-template-columns:none;grid-template-areas:none;align-items:center;justify-content:space-between;gap:15px;min-height:85px;padding-block:18px}
+.footer p,.footer-year{grid-area:auto;justify-self:auto}
+@media(max-width:620px){html{scroll-padding-top:82px}.footer{display:flex;min-height:80px;flex-wrap:wrap;gap:7px;padding-block:16px}.footer p{order:3;width:100%;font-size:7px}.footer-year{font-size:6px}}

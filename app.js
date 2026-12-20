@@ -203,8 +203,9 @@ function safeSectionId(value, fallback = 'section') {
 }
 function safeHref(value) {
   const href = String(value || '').trim();
+  if (href === '#hero-section') return '#shawarma';
   if (/^#[a-zA-Z][\w-]*$/.test(href) || /^https:\/\//i.test(href)) return href;
-  return '#hero-section';
+  return '#shawarma';
 }
 function putText(selector, value) {
   const node = $(selector);
@@ -257,7 +258,8 @@ function applySiteSettings() {
 
   $('#language-switch').hidden = settings.languageSwitchVisible === false;
   $('#theme-toggle').hidden = settings.themeToggleVisible === false;
-  $('#hero-section').hidden = hero.visible === false;
+  const heroSection = $('#hero-section');
+  if (heroSection) heroSection.hidden = hero.visible === false;
   $('#shawarma').hidden = shawarma.visible === false;
   $('.details-panel').hidden = shawarma.detailsVisible === false;
   $('#meat').hidden = meat.visible === false;
@@ -395,7 +397,7 @@ function renderCarousel() {
     return `<button type="button" class="carousel-dot${index === selectedIndex ? ' is-active' : ''}" data-select-model="${index}" aria-label="${escapeHTML(label)}" aria-current="${index === selectedIndex ? 'true' : 'false'}"></button>`;
   }).join('');
   el.counter.innerHTML = `${String(selectedIndex + 1).padStart(2, '0')} <i>/</i> ${String(models.length).padStart(2, '0')}`;
-  el.introIndex.innerHTML = `${String(selectedIndex + 1).padStart(2, '0')} <i>—</i> ${String(models.length).padStart(2, '0')}`;
+  if (el.introIndex) el.introIndex.innerHTML = `${String(selectedIndex + 1).padStart(2, '0')} <i>—</i> ${String(models.length).padStart(2, '0')}`;
   $('.stage-caption .caption-kicker').textContent = models[selectedIndex].isRotisserie ? t('rotisserieTag') : t('regularTag');
   updateDetailsPanel();
   if (!el.track.dataset.readyScheduled) {
