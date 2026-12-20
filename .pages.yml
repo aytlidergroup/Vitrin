@@ -2,82 +2,152 @@ media:
   input: assets/uploads
   output: /assets/uploads
 
+components:
+  bilingual:
+    type: object
+    fields:
+      - { name: ro, label: رومانیایی, type: text }
+      - { name: en, label: انگلیسی, type: text }
+
 content:
   - name: catalog
     label: محتوای ویترین VATRA
     type: file
     path: content/catalog.json
     fields:
-      - name: siteText
-        label: متن‌های صفحه
+      - name: siteSettings
+        label: تنظیمات کامل صفحه
         type: object
         fields:
-          - name: heroLine1
-            label: تیتر اصلی — خط اول
+          - name: pageTitle
+            label: عنوان تب مرورگر
+            component: bilingual
+          - name: metaDescription
+            label: توضیح کوتاه برای صفحه
+            component: bilingual
+          - name: brandName
+            label: نام برند در هدر
+            type: string
+          - name: brandTagline
+            label: نوشتهٔ کوچک کنار لوگو
+            component: bilingual
+          - name: brandLogo
+            label: لوگوی تصویری اختیاری
+            type: image
+            options:
+              extensions: [png, jpg, jpeg, webp, svg]
+          - name: headerVisible
+            label: نمایش هدر
+            type: boolean
+          - name: brandMarkVisible
+            label: نمایش لوگو/نشان کنار نام
+            type: boolean
+          - name: languageSwitchVisible
+            label: نمایش انتخاب زبان
+            type: boolean
+          - name: themeToggleVisible
+            label: نمایش دکمهٔ حالت شب و روز
+            type: boolean
+
+          - name: navLinks
+            label: لینک‌های منوی هدر (افزودن/حذف از فهرست)
+            type: object
+            list: true
+            fields:
+              - name: label
+                label: متن لینک
+                component: bilingual
+              - name: target
+                label: مقصد لینک (مثلاً #shawarma یا #about)
+                type: string
+              - name: visible
+                label: نمایش این لینک
+                type: boolean
+
+          - name: hero
+            label: بخش معرفی اصلی
             type: object
             fields:
-              - { name: ro, label: رومانیایی, type: string }
-              - { name: en, label: انگلیسی, type: string }
-          - name: heroLine2
-            label: تیتر اصلی — خط دوم
+              - { name: visible, label: نمایش این بخش, type: boolean }
+              - { name: eyebrow, label: نوشتهٔ کوچک بالای تیتر, component: bilingual }
+              - { name: titleLine1, label: تیتر — خط اول, component: bilingual }
+              - { name: titleLine2, label: تیتر — خط دوم, component: bilingual }
+              - { name: description, label: توضیح معرفی, component: bilingual }
+              - { name: note, label: جملهٔ کوتاه زیر توضیح, component: bilingual }
+
+          - name: shawarmaSection
+            label: بخش اسلایدر شاورما
             type: object
             fields:
-              - { name: ro, label: رومانیایی, type: string }
-              - { name: en, label: انگلیسی, type: string }
-          - name: heroDescription
-            label: توضیح زیر تیتر
+              - { name: visible, label: نمایش این بخش, type: boolean }
+              - { name: eyebrow, label: نوشتهٔ کوچک بالای عنوان, component: bilingual }
+              - { name: titleLead, label: قسمت اول عنوان, component: bilingual }
+              - { name: titleAccent, label: قسمت رنگی عنوان, component: bilingual }
+              - { name: help, label: توضیح کنار عنوان, component: bilingual }
+              - { name: detailsVisible, label: نمایش مشخصات زیر اسلایدر, type: boolean }
+
+          - name: meatSection
+            label: بخش محصولات گوشتی
             type: object
             fields:
-              - { name: ro, label: رومانیایی, type: text }
-              - { name: en, label: انگلیسی, type: text }
-          - name: heroNote
-            label: جملهٔ کوتاه زیر تیتر
+              - { name: visible, label: نمایش این بخش, type: boolean }
+              - { name: eyebrow, label: نوشتهٔ کوچک بالای عنوان, component: bilingual }
+              - { name: titleLead, label: قسمت اول عنوان, component: bilingual }
+              - { name: titleAccent, label: قسمت رنگی عنوان, component: bilingual }
+              - { name: description, label: توضیح زیر عنوان, component: bilingual }
+              - { name: footerNoteVisible, label: نمایش یادداشت پایین محصولات, type: boolean }
+
+          - name: footer
+            label: بخش پایین صفحه
             type: object
             fields:
-              - { name: ro, label: رومانیایی, type: string }
-              - { name: en, label: انگلیسی, type: string }
-          - name: shawarmaHelp
-            label: راهنمای اسلاید شاورما
+              - { name: visible, label: نمایش فوتر, type: boolean }
+              - { name: brandName, label: نام برند در فوتر, type: string }
+              - { name: copy, label: متن توضیحی فوتر, component: bilingual }
+              - { name: stamp, label: نوشتهٔ انتهای فوتر, component: bilingual }
+
+          - name: customSections
+            label: بخش‌های دلخواه صفحه (افزودن/حذف/مرتب‌سازی)
             type: object
+            list: true
             fields:
-              - { name: ro, label: رومانیایی, type: text }
-              - { name: en, label: انگلیسی, type: text }
-          - name: meatIntro
-            label: توضیح بخش محصولات گوشتی
-            type: object
-            fields:
-              - { name: ro, label: رومانیایی, type: text }
-              - { name: en, label: انگلیسی, type: text }
-          - name: footerCopy
-            label: متن پایین صفحه
-            type: object
-            fields:
-              - { name: ro, label: رومانیایی, type: string }
-              - { name: en, label: انگلیسی, type: string }
+              - { name: id, label: شناسهٔ کوتاه انگلیسی (مثلاً about), type: string, required: true }
+              - { name: visible, label: نمایش این بخش, type: boolean }
+              - { name: eyebrow, label: نوشتهٔ کوچک بالای عنوان, component: bilingual }
+              - { name: title, label: عنوان بخش, component: bilingual }
+              - { name: body, label: متن بخش, component: bilingual }
+              - name: imageFile
+                label: عکس بخش (اختیاری)
+                type: image
+                options:
+                  extensions: [png, jpg, jpeg, webp]
+
+      - name: siteText
+        label: متن‌های قدیمی (برای سازگاری، تغییر این قسمت لازم نیست)
+        type: object
+        fields:
+          - { name: heroLine1, label: تیتر قدیمی خط اول, component: bilingual }
+          - { name: heroLine2, label: تیتر قدیمی خط دوم, component: bilingual }
+          - { name: heroDescription, label: توضیح قدیمی معرفی, component: bilingual }
+          - { name: heroNote, label: جملهٔ قدیمی معرفی, component: bilingual }
+          - { name: shawarmaHelp, label: راهنمای قدیمی شاورما, component: bilingual }
+          - { name: meatIntro, label: توضیح قدیمی محصولات, component: bilingual }
+          - { name: footerCopy, label: متن قدیمی فوتر, component: bilingual }
 
       - name: shawarma
-        label: اسلایدهای شاورما
+        label: اسلایدهای شاورما (افزودن/حذف/مرتب‌سازی)
         type: object
         list: true
         fields:
           - name: name
             label: نام اسلاید
-            type: object
-            fields:
-              - { name: ro, label: نام رومانیایی, type: string, required: true }
-              - { name: en, label: نام انگلیسی, type: string, required: true }
+            component: bilingual
           - name: description
             label: توضیح محصول
-            type: object
-            fields:
-              - { name: ro, label: توضیح رومانیایی, type: text }
-              - { name: en, label: توضیح انگلیسی, type: text }
+            component: bilingual
           - name: ovenNotes
             label: مشخصات یا توضیحات تکمیلی
-            type: object
-            fields:
-              - { name: ro, label: رومانیایی, type: text }
-              - { name: en, label: انگلیسی, type: text }
+            component: bilingual
           - name: imageFile
             label: عکس اسلاید (PNG/JPG/WebP)
             type: image
@@ -93,22 +163,16 @@ content:
             type: boolean
 
       - name: meatProducts
-        label: محصولات گوشتی دیگر
+        label: محصولات گوشتی دیگر (افزودن/حذف/مرتب‌سازی)
         type: object
         list: true
         fields:
           - name: name
             label: نام محصول
-            type: object
-            fields:
-              - { name: ro, label: نام رومانیایی, type: string, required: true }
-              - { name: en, label: نام انگلیسی, type: string, required: true }
+            component: bilingual
           - name: description
             label: توضیح محصول
-            type: object
-            fields:
-              - { name: ro, label: توضیح رومانیایی, type: text }
-              - { name: en, label: توضیح انگلیسی, type: text }
+            component: bilingual
           - name: imageFile
             label: عکس محصول (PNG/JPG/WebP)
             type: image
