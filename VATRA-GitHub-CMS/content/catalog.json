@@ -1,0 +1,40 @@
+{
+  "siteText": {
+    "heroLine1": { "ro": "Shawarma,", "en": "Shawarma," },
+    "heroLine2": { "ro": "în mișcare.", "en": "in motion." },
+    "heroDescription": {
+      "ro": "O vitrină cu rotire blândă, modele selectate și gustul cărnii în prim-plan.",
+      "en": "A softly revolving showcase, selected models, and meat in the spotlight."
+    },
+    "heroNote": { "ro": "Povestea începe la rotisor.", "en": "The story begins at the rotisserie." },
+    "shawarmaHelp": {
+      "ro": "Glisează sau atinge o copertă laterală. Selecția ta ajunge în centru.",
+      "en": "Swipe or tap a side cover. Your selection moves to the center."
+    },
+    "meatIntro": {
+      "ro": "Specialități din carne selectate pentru vitrina companiei.",
+      "en": "Selected meat specialties from our company showcase."
+    },
+    "footerCopy": {
+      "ro": "Vitrină vizuală · Shawarma și specialități din carne",
+      "en": "Visual showcase · Shawarma and meat specialties"
+    }
+  },
+  "shawarma": [
+    { "name": { "ro": "Shawarma 01", "en": "Shawarma 01" }, "description": { "ro": "", "en": "" }, "ovenNotes": { "ro": "", "en": "" }, "imageFile": "", "modelFile": "", "isRotisserie": true },
+    { "name": { "ro": "Shawarma 02", "en": "Shawarma 02" }, "description": { "ro": "", "en": "" }, "ovenNotes": { "ro": "", "en": "" }, "imageFile": "", "modelFile": "", "isRotisserie": true },
+    { "name": { "ro": "Shawarma 03", "en": "Shawarma 03" }, "description": { "ro": "", "en": "" }, "ovenNotes": { "ro": "", "en": "" }, "imageFile": "", "modelFile": "", "isRotisserie": true },
+    { "name": { "ro": "Shawarma 04", "en": "Shawarma 04" }, "description": { "ro": "", "en": "" }, "ovenNotes": { "ro": "", "en": "" }, "imageFile": "", "modelFile": "", "isRotisserie": true },
+    { "name": { "ro": "Shawarma 05", "en": "Shawarma 05" }, "description": { "ro": "", "en": "" }, "ovenNotes": { "ro": "", "en": "" }, "imageFile": "", "modelFile": "", "isRotisserie": true },
+    { "name": { "ro": "Shawarma 06", "en": "Shawarma 06" }, "description": { "ro": "", "en": "" }, "ovenNotes": { "ro": "", "en": "" }, "imageFile": "", "modelFile": "", "isRotisserie": true },
+    { "name": { "ro": "Shawarma 07", "en": "Shawarma 07" }, "description": { "ro": "", "en": "" }, "ovenNotes": { "ro": "", "en": "" }, "imageFile": "", "modelFile": "/assets/uploads/shawarma-07.glb", "isRotisserie": true },
+    { "name": { "ro": "Shawarma 08", "en": "Shawarma 08" }, "description": { "ro": "", "en": "" }, "ovenNotes": { "ro": "", "en": "" }, "imageFile": "", "modelFile": "", "isRotisserie": true },
+    { "name": { "ro": "Shawarma 09", "en": "Shawarma 09" }, "description": { "ro": "", "en": "" }, "ovenNotes": { "ro": "", "en": "" }, "imageFile": "", "modelFile": "", "isRotisserie": true },
+    { "name": { "ro": "Shawarma 10", "en": "Shawarma 10" }, "description": { "ro": "", "en": "" }, "ovenNotes": { "ro": "", "en": "" }, "imageFile": "", "modelFile": "", "isRotisserie": true }
+  ],
+  "meatProducts": [
+    { "name": { "ro": "Kebab", "en": "Kebab" }, "description": { "ro": "Produs din carne", "en": "Meat specialty" }, "imageFile": "" },
+    { "name": { "ro": "Frigărui", "en": "Skewers" }, "description": { "ro": "Preparat din carne", "en": "Meat preparation" }, "imageFile": "" },
+    { "name": { "ro": "Specialitate", "en": "Specialty" }, "description": { "ro": "Selecție din vitrină", "en": "Showcase selection" }, "imageFile": "" }
+  ]
+}

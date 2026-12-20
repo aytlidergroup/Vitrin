@@ -1,0 +1,371 @@
+/* VATRA — GitHub Pages. محتوای قابل‌ویرایش از content/catalog.json بارگذاری می‌شود؛
+   صاحب مخزن آن را از پنل خصوصی Pages CMS مدیریت می‌کند. */
+
+const COPY = {
+  ro: {
+    navShawarma: 'Shawarma', navMeat: 'Alte specialități',
+    introEyebrow: 'VITRINA COMPANIEI · SHAWARMA & CARNE',
+    introLine1: 'Shawarma,', introLine2: 'în mișcare.',
+    introDescription: 'O vitrină cu rotire blândă, modele selectate și gustul cărnii în prim-plan.',
+    introNote: 'Povestea începe la rotisor.',
+    carouselEyebrow: 'COLECȚIA SHAWARMA', carouselTitle: 'Alege-ți <em>favorita.</em>',
+    carouselHelp: 'Glisează sau atinge o copertă laterală. Selecția ta ajunge în centru.',
+    rotisserieTag: 'SHAWARMA LA ROTISOR', regularTag: 'SHAWARMA',
+    swipeHint: 'Glisează pentru a schimba modelul', detailsEyebrow: 'MODEL SELECTAT',
+    meatEyebrow: 'DIN ACEEAȘI VITRINĂ', meatTitle: 'Alte <em>specialități.</em>',
+    meatIntro: 'Specialități din carne selectate pentru vitrina companiei.',
+    footerCopy: 'Vitrină vizuală · Shawarma și specialități din carne',
+    showcaseOnly: 'Doar prezentare · fără comenzi online',
+    prev: 'Modelul anterior', next: 'Modelul următor',
+    carouselAria: 'Carusel de modele shawarma', dotsAria: 'Alege modelul shawarma',
+    languageAria: 'Limba interfeței', themeLight: 'Activează modul luminos', themeDark: 'Activează modul întunecat',
+    model3d: 'MODEL 3D', photoHint: 'Imagine în pregătire',
+    cookerAlt: 'Cuptor comercial pentru shawarma, în funcțiune',
+    meatPrev: 'Derulează produsele înapoi', meatNext: 'Derulează produsele înainte'
+  },
+  en: {
+    navShawarma: 'Shawarma', navMeat: 'Meat specialties',
+    introEyebrow: 'COMPANY SHOWCASE · SHAWARMA & MEAT',
+    introLine1: 'Shawarma,', introLine2: 'in motion.',
+    introDescription: 'A softly revolving showcase, selected models, and meat in the spotlight.',
+    introNote: 'The story begins at the rotisserie.',
+    carouselEyebrow: 'THE SHAWARMA COLLECTION', carouselTitle: 'Meet your <em>favourite.</em>',
+    carouselHelp: 'Swipe or tap a side cover. Your selection moves to the center.',
+    rotisserieTag: 'ROTISSERIE SHAWARMA', regularTag: 'SHAWARMA',
+    swipeHint: 'Swipe to change the model', detailsEyebrow: 'SELECTED MODEL',
+    meatEyebrow: 'FROM THE SAME SHOWCASE', meatTitle: 'More <em>specialties.</em>',
+    meatIntro: 'Selected meat specialties from our company showcase.',
+    footerCopy: 'Visual showcase · Shawarma and meat specialties',
+    showcaseOnly: 'Display only · no online ordering',
+    prev: 'Previous model', next: 'Next model',
+    carouselAria: 'Shawarma model carousel', dotsAria: 'Choose a shawarma model',
+    languageAria: 'Interface language', themeLight: 'Switch to light mode', themeDark: 'Switch to dark mode',
+    model3d: '3D MODEL', photoHint: 'Image coming soon',
+    cookerAlt: 'Commercial shawarma cooker switched on',
+    meatPrev: 'Scroll products backward', meatNext: 'Scroll products forward'
+  }
+};
+
+/* محتوای زیر فقط در صورت باز نشدن فایل JSON، نمایش جایگزین آفلاین است. */
+const SHAWARMA_PRODUCTS = [
+  { id: 'shawarma-01', name: { ro: 'Shawarma 01', en: 'Shawarma 01' }, description: { ro: '', en: '' }, ovenNotes: { ro: '', en: '' }, assetFile: '', isRotisserie: true },
+  { id: 'shawarma-02', name: { ro: 'Shawarma 02', en: 'Shawarma 02' }, description: { ro: '', en: '' }, ovenNotes: { ro: '', en: '' }, assetFile: '', isRotisserie: true },
+  { id: 'shawarma-03', name: { ro: 'Shawarma 03', en: 'Shawarma 03' }, description: { ro: '', en: '' }, ovenNotes: { ro: '', en: '' }, assetFile: '', isRotisserie: true },
+  { id: 'shawarma-04', name: { ro: 'Shawarma 04', en: 'Shawarma 04' }, description: { ro: '', en: '' }, ovenNotes: { ro: '', en: '' }, assetFile: '', isRotisserie: true },
+  { id: 'shawarma-05', name: { ro: 'Shawarma 05', en: 'Shawarma 05' }, description: { ro: '', en: '' }, ovenNotes: { ro: '', en: '' }, assetFile: '', isRotisserie: true },
+  { id: 'shawarma-06', name: { ro: 'Shawarma 06', en: 'Shawarma 06' }, description: { ro: '', en: '' }, ovenNotes: { ro: '', en: '' }, assetFile: '', isRotisserie: true },
+  { id: 'shawarma-07', name: { ro: 'Shawarma 07', en: 'Shawarma 07' }, description: { ro: '', en: '' }, ovenNotes: { ro: '', en: '' }, assetFile: 'shawarma-07.glb', isRotisserie: true },
+  { id: 'shawarma-08', name: { ro: 'Shawarma 08', en: 'Shawarma 08' }, description: { ro: '', en: '' }, ovenNotes: { ro: '', en: '' }, assetFile: '', isRotisserie: true },
+  { id: 'shawarma-09', name: { ro: 'Shawarma 09', en: 'Shawarma 09' }, description: { ro: '', en: '' }, ovenNotes: { ro: '', en: '' }, assetFile: '', isRotisserie: true },
+  { id: 'shawarma-10', name: { ro: 'Shawarma 10', en: 'Shawarma 10' }, description: { ro: '', en: '' }, ovenNotes: { ro: '', en: '' }, assetFile: '', isRotisserie: true }
+];
+
+/* محتوای زیر فقط در صورت باز نشدن فایل JSON، نمایش جایگزین آفلاین است. */
+const MEAT_PRODUCTS = [
+  { id: 'meat-01', name: { ro: 'Kebab', en: 'Kebab' }, description: { ro: 'Produs din carne', en: 'Meat specialty' }, imageFile: '' },
+  { id: 'meat-02', name: { ro: 'Frigărui', en: 'Skewers' }, description: { ro: 'Preparat din carne', en: 'Meat preparation' }, imageFile: '' },
+  { id: 'meat-03', name: { ro: 'Specialitate', en: 'Specialty' }, description: { ro: 'Selecție din vitrină', en: 'Showcase selection' }, imageFile: '' }
+];
+
+const $ = (selector, root = document) => root.querySelector(selector);
+const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+const copy = COPY;
+let models = SHAWARMA_PRODUCTS.filter((item) => item && item.id);
+let meatItems = MEAT_PRODUCTS.filter((item) => item && item.id);
+let siteText = {};
+
+function readPreference(key, fallback) {
+  try { return localStorage.getItem(key) ?? fallback; }
+  catch { return fallback; }
+}
+function writePreference(key, value) {
+  try { localStorage.setItem(key, value); } catch { /* Private browsing may block storage. */ }
+}
+let language = readPreference('vatra-language', 'ro') === 'en' ? 'en' : 'ro';
+let theme = readPreference('vatra-theme', 'light') === 'dark' ? 'dark' : 'light';
+const rememberedIndex = Number(readPreference('vatra-selected-shawarma', '6'));
+let selectedIndex = Number.isInteger(rememberedIndex) ? rememberedIndex : 6;
+let dragStartX = null;
+
+const el = {
+  stage: $('#carousel-stage'), track: $('#carousel-track'),
+  ovenBackground: $('#rotisserie-background'), dots: $('#carousel-dots'),
+  counter: $('#stage-counter'), previous: $('#previous-model'), next: $('#next-model'),
+  detailsTitle: $('#details-heading'), detailsType: $('#details-type'),
+  detailsDescription: $('#details-description'), detailsOvenNotes: $('#details-oven-notes'),
+  introIndex: $('.intro-index'), meatTrack: $('#meat-track'), meatViewport: $('#meat-viewport'),
+  theme: $('#theme-toggle')
+};
+
+function t(key) { return copy[language][key]; }
+function textOf(value) {
+  if (typeof value === 'string') return value;
+  if (!value || typeof value !== 'object') return '';
+  return value[language] || value.ro || value.en || '';
+}
+function nameOf(item, fallback = '') { return textOf(item?.name) || fallback; }
+function escapeHTML(value = '') {
+  return String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#39;');
+}
+function assetURL(fileName) {
+  const raw = String(fileName || '').trim();
+  if (!raw) return '';
+  if (/^(https?:|data:|blob:)/i.test(raw)) return raw;
+  const normalized = raw.replaceAll('\\', '/').replace(/^\/+/, '').replace(/^\.\/+/, '');
+  const relative = normalized.startsWith('assets/') ? normalized : `assets/${normalized}`;
+  return `./${relative.split('/').map((part) => encodeURIComponent(part)).join('/')}`;
+}
+function getAsset(item) {
+  const fileName = String(item.modelFile || item.imageFile || item.assetFile || '').trim();
+  if (!fileName) return null;
+  const kind = item.modelFile || fileName.toLowerCase().endsWith('.glb') ? 'model' : 'photo';
+  return { url: assetURL(fileName), kind };
+}
+
+function applyLanguage() {
+  const strings = copy[language];
+  document.documentElement.lang = language;
+  document.title = language === 'ro' ? 'VATRA — Vitrina companiei' : 'VATRA — Company showcase';
+  $$('[data-i18n]').forEach((node) => {
+    const key = node.dataset.i18n;
+    if (['carouselTitle', 'meatTitle'].includes(key)) node.innerHTML = strings[key];
+    else if (strings[key] !== undefined) node.textContent = strings[key];
+  });
+  const editableTextMap = {
+    introLine1: 'heroLine1', introLine2: 'heroLine2', introDescription: 'heroDescription',
+    introNote: 'heroNote', carouselHelp: 'shawarmaHelp', meatIntro: 'meatIntro', footerCopy: 'footerCopy'
+  };
+  Object.entries(editableTextMap).forEach(([elementKey, contentKey]) => {
+    const node = $(`[data-i18n="${elementKey}"]`);
+    if (node && Object.prototype.hasOwnProperty.call(siteText, contentKey)) node.textContent = textOf(siteText[contentKey]);
+  });
+  $$('.language-button').forEach((button) => {
+    const active = button.dataset.language === language;
+    button.classList.toggle('is-active', active);
+    button.setAttribute('aria-pressed', String(active));
+  });
+  $('.language-switch').setAttribute('aria-label', strings.languageAria);
+  $('.main-nav').setAttribute('aria-label', language === 'ro' ? 'Navigare principală' : 'Main navigation');
+  el.stage.setAttribute('aria-label', strings.carouselAria);
+  el.previous.setAttribute('aria-label', strings.prev);
+  el.next.setAttribute('aria-label', strings.next);
+  el.dots.setAttribute('aria-label', strings.dotsAria);
+  el.theme.setAttribute('aria-label', theme === 'dark' ? strings.themeLight : strings.themeDark);
+  el.theme.setAttribute('title', theme === 'dark' ? strings.themeLight : strings.themeDark);
+  $$('[data-scroll-meat="-1"]').forEach((button) => button.setAttribute('aria-label', strings.meatPrev));
+  $$('[data-scroll-meat="1"]').forEach((button) => button.setAttribute('aria-label', strings.meatNext));
+  renderCarousel();
+  renderMeatItems();
+}
+
+function applyTheme() {
+  document.documentElement.dataset.theme = theme;
+  $('meta[name="theme-color"]').content = theme === 'dark' ? '#171b18' : '#f3f0e8';
+  el.theme.setAttribute('aria-label', theme === 'dark' ? t('themeLight') : t('themeDark'));
+  el.theme.setAttribute('title', theme === 'dark' ? t('themeLight') : t('themeDark'));
+}
+
+function circularOffset(index) {
+  const total = models.length;
+  let offset = (index - selectedIndex + total) % total;
+  if (offset > total / 2) offset -= total;
+  return offset;
+}
+function cardScale(distance) { return [1, .73, .53, .37, .27, .22][Math.min(distance, 5)]; }
+function cardOpacity(distance) { return [1, .74, .43, .19, .07, 0][Math.min(distance, 5)]; }
+function cardBlur(distance) { return [0, .15, 1.2, 2.6, 4, 5][Math.min(distance, 5)]; }
+
+function renderCardContent(model, active, index) {
+  const asset = getAsset(model);
+  const name = nameOf(model, `Shawarma ${String(index + 1).padStart(2, '0')}`);
+  let visual = `<div class="cover-art"><span class="cover-mark" aria-hidden="true">V</span><span class="cover-hint">${escapeHTML(t('photoHint'))}</span></div>`;
+  if (asset?.kind === 'model' && active) {
+    const rotationAttrs = ' auto-rotate auto-rotate-delay="0" rotation-per-second="13deg" camera-orbit="auto auto 82%"';
+    const viewerClass = model.isRotisserie ? ' class="rotisserie-model-viewer"' : '';
+    visual += `<model-viewer${viewerClass} src="${escapeHTML(asset.url)}" alt="${escapeHTML(name)}"${rotationAttrs} shadow-intensity=".55" exposure=".9" interaction-prompt="none" loading="eager" touch-action="pan-y"></model-viewer>`;
+  } else if (asset?.kind === 'photo') {
+    visual += `<img class="cover-photo" src="${escapeHTML(asset.url)}" alt="${escapeHTML(name)}">`;
+  } else if (asset?.kind === 'model') {
+    visual += `<span class="cover-three-d">${escapeHTML(t('model3d'))}</span>`;
+  }
+  const badge = model.isRotisserie ? t('rotisserieTag') : t('regularTag');
+  const number = String(index + 1).padStart(2, '0');
+  return `${visual}<span class="card-index">${number}</span><span class="card-badge">${escapeHTML(badge)}</span><div class="cover-caption glass"><small>${escapeHTML(badge)}</small><strong>${escapeHTML(name)}</strong></div>`;
+}
+
+function updateDetailsPanel() {
+  const model = models[selectedIndex];
+  if (!model) {
+    el.detailsTitle.textContent = '—';
+    el.detailsDescription.hidden = true;
+    el.detailsOvenNotes.hidden = true;
+    return;
+  }
+  el.detailsTitle.textContent = nameOf(model, `Shawarma ${String(selectedIndex + 1).padStart(2, '0')}`);
+  el.detailsType.textContent = model.isRotisserie ? t('rotisserieTag') : t('regularTag');
+  const description = textOf(model.description);
+  el.detailsDescription.textContent = description;
+  el.detailsDescription.hidden = !description;
+  const ovenNotes = textOf(model.ovenNotes);
+  el.detailsOvenNotes.textContent = ovenNotes;
+  el.detailsOvenNotes.hidden = !ovenNotes;
+}
+
+function renderCarousel() {
+  if (!models.length) {
+    el.track.innerHTML = '';
+    el.dots.innerHTML = '';
+    el.counter.textContent = '00 / 00';
+    return;
+  }
+  selectedIndex = Math.max(0, Math.min(selectedIndex, models.length - 1));
+  const stageWidth = el.stage.clientWidth || 900;
+  const spacing = Math.max(96, Math.min(stageWidth * (stageWidth < 520 ? .385 : .35), 385));
+
+  models.forEach((model, index) => {
+    const offset = circularOffset(index);
+    const distance = Math.abs(offset);
+    const active = index === selectedIndex;
+    let card = $(`.carousel-card[data-index="${index}"]`, el.track);
+    const isNew = !card;
+    if (!card) card = document.createElement('article');
+    const asset = getAsset(model);
+    const name = nameOf(model, `Shawarma ${String(index + 1).padStart(2, '0')}`);
+    const description = textOf(model.description);
+    const contentSignature = [model.id, name, description, Boolean(model.isRotisserie), active, asset?.kind || '', asset?.url || '', language].join('|');
+
+    card.className = `carousel-card${active ? ' is-active' : ''}${active && model.isRotisserie && asset?.kind === 'model' ? ' has-rotisserie-model' : ''}`;
+    card.dataset.index = String(index);
+    card.setAttribute('aria-label', `${name}${model.isRotisserie ? ` — ${t('rotisserieTag')}` : ''}`);
+    card.tabIndex = active ? 0 : -1;
+    card.style.zIndex = String(20 - distance);
+    card.style.opacity = String(cardOpacity(distance));
+    card.style.filter = `blur(${cardBlur(distance)}px)`;
+    card.style.pointerEvents = distance > 3 ? 'none' : 'auto';
+    const tilt = offset === 0 ? 0 : -Math.sign(offset) * Math.min(12, distance * 4);
+    card.style.transform = `translate(calc(-50% + ${offset * spacing}px), -50%) rotateY(${tilt}deg) scale(${cardScale(distance)})`;
+
+    if (card.dataset.contentSignature !== contentSignature) {
+      card.innerHTML = renderCardContent(model, active, index);
+      card.dataset.contentSignature = contentSignature;
+      card.querySelectorAll('img').forEach((image) => image.addEventListener('error', () => image.remove(), { once: true }));
+      const viewer = card.querySelector('model-viewer');
+      if (viewer) viewer.addEventListener('load', () => {
+        try {
+          const orbit = viewer.getCameraOrbit();
+          if (Number.isFinite(orbit.radius)) viewer.cameraOrbit = `${orbit.theta}rad ${orbit.phi}rad ${orbit.radius}m`;
+        } catch { /* Keep the viewer's default orbit if the model has not loaded yet. */ }
+      }, { once: true });
+    }
+    if (isNew) el.track.append(card);
+  });
+
+  el.ovenBackground.classList.add('is-visible');
+  el.ovenBackground.alt = t('cookerAlt');
+  el.dots.innerHTML = models.map((model, index) => {
+    const label = nameOf(model, `Shawarma ${String(index + 1).padStart(2, '0')}`);
+    return `<button type="button" class="carousel-dot${index === selectedIndex ? ' is-active' : ''}" data-select-model="${index}" aria-label="${escapeHTML(label)}" aria-current="${index === selectedIndex ? 'true' : 'false'}"></button>`;
+  }).join('');
+  el.counter.innerHTML = `${String(selectedIndex + 1).padStart(2, '0')} <i>/</i> ${String(models.length).padStart(2, '0')}`;
+  el.introIndex.innerHTML = `${String(selectedIndex + 1).padStart(2, '0')} <i>—</i> ${String(models.length).padStart(2, '0')}`;
+  $('.stage-caption .caption-kicker').textContent = models[selectedIndex].isRotisserie ? t('rotisserieTag') : t('regularTag');
+  updateDetailsPanel();
+  if (!el.track.dataset.readyScheduled) {
+    el.track.dataset.readyScheduled = 'true';
+    requestAnimationFrame(() => el.track.classList.add('is-ready'));
+  }
+}
+
+function renderMeatItems() {
+  el.meatTrack.innerHTML = meatItems.map((item, index) => {
+    const name = nameOf(item, `Product ${String(index + 1).padStart(2, '0')}`);
+    const description = textOf(item.description);
+    const image = item.imageFile
+      ? `<img src="${escapeHTML(assetURL(item.imageFile))}" alt="${escapeHTML(name)}">`
+      : '';
+    return `<article class="meat-card"><div class="meat-cover"><span class="meat-index">${String(index + 1).padStart(2, '0')}</span><span class="meat-cover-mark" aria-hidden="true">V</span>${image}</div><div class="meat-card-info"><div><h3>${escapeHTML(name)}</h3>${description ? `<p>${escapeHTML(description)}</p>` : ''}</div></div></article>`;
+  }).join('');
+  el.meatTrack.querySelectorAll('img').forEach((image) => image.addEventListener('error', () => image.remove(), { once: true }));
+}
+
+function selectModel(index) {
+  if (!models.length) return;
+  selectedIndex = (index + models.length) % models.length;
+  writePreference('vatra-selected-shawarma', String(selectedIndex));
+  renderCarousel();
+}
+
+async function loadCatalog() {
+  try {
+    const response = await fetch('./content/catalog.json', { cache: 'no-store' });
+    if (!response.ok) throw new Error(`Catalog request failed: ${response.status}`);
+    const catalog = await response.json();
+    if (Array.isArray(catalog.shawarma) && catalog.shawarma.length) {
+      models = catalog.shawarma.filter((item) => item && typeof item === 'object').map((item, index) => ({
+        ...item, id: item.id || `shawarma-${String(index + 1).padStart(2, '0')}`
+      }));
+    }
+    if (Array.isArray(catalog.meatProducts)) {
+      meatItems = catalog.meatProducts.filter((item) => item && typeof item === 'object').map((item, index) => ({
+        ...item, id: item.id || `meat-${String(index + 1).padStart(2, '0')}`
+      }));
+    }
+    if (catalog.siteText && typeof catalog.siteText === 'object') siteText = catalog.siteText;
+  } catch (error) {
+    console.error('VATRA content file could not be loaded; built-in fallback content is shown.', error);
+  }
+  selectedIndex = Math.max(0, Math.min(selectedIndex, Math.max(models.length - 1, 0)));
+  applyLanguage();
+}
+
+// زبان، تم، فلش‌ها و انتخاب کارت‌ها؛ هیچ کنترل ویرایش کاتالوگی در صفحه وجود ندارد.
+document.addEventListener('click', (event) => {
+  const target = event.target instanceof Element ? event.target : event.target?.parentElement;
+  if (!target) return;
+  const languageButton = target.closest('.language-button');
+  if (languageButton) {
+    language = languageButton.dataset.language === 'en' ? 'en' : 'ro';
+    writePreference('vatra-language', language);
+    applyLanguage();
+    return;
+  }
+  if (target.closest('#theme-toggle')) {
+    theme = theme === 'dark' ? 'light' : 'dark';
+    writePreference('vatra-theme', theme);
+    applyTheme();
+    return;
+  }
+  if (target.closest('#previous-model')) { selectModel(selectedIndex - 1); return; }
+  if (target.closest('#next-model')) { selectModel(selectedIndex + 1); return; }
+  const dot = target.closest('[data-select-model]');
+  if (dot) { selectModel(Number(dot.dataset.selectModel)); return; }
+  const card = target.closest('.carousel-card');
+  if (card && Number(card.dataset.index) !== selectedIndex) { selectModel(Number(card.dataset.index)); return; }
+  const scroll = target.closest('[data-scroll-meat]');
+  if (scroll) {
+    const direction = Number(scroll.dataset.scrollMeat);
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    el.meatViewport.scrollBy({ left: direction * Math.max(250, el.meatViewport.clientWidth * .72), behavior: reduced ? 'auto' : 'smooth' });
+  }
+});
+
+el.stage.addEventListener('keydown', (event) => {
+  if (event.key === 'ArrowLeft') { event.preventDefault(); selectModel(selectedIndex + 1); }
+  if (event.key === 'ArrowRight') { event.preventDefault(); selectModel(selectedIndex - 1); }
+});
+el.stage.addEventListener('pointerdown', (event) => {
+  if (event.target.closest('model-viewer')) return;
+  dragStartX = event.clientX;
+});
+el.stage.addEventListener('pointerup', (event) => {
+  if (dragStartX === null) return;
+  const delta = event.clientX - dragStartX;
+  dragStartX = null;
+  if (Math.abs(delta) > 42) selectModel(selectedIndex + (delta < 0 ? 1 : -1));
+});
+el.stage.addEventListener('pointercancel', () => { dragStartX = null; });
+
+applyTheme();
+applyLanguage();
+loadCatalog();
+window.addEventListener('resize', () => renderCarousel(), { passive: true });
