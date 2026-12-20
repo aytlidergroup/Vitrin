@@ -75,7 +75,11 @@
       "ro": "Glisează sau atinge o copertă laterală. Selecția ta ajunge în centru.",
       "en": "Swipe or tap a side cover. Your selection moves to the center."
     },
-    "detailsVisible": true
+    "detailsVisible": true,
+    "modelSize": 85,
+    "modelVerticalOffset": -18,
+    "modelCameraAzimuth": 0,
+    "modelCameraElevation": 100
   },
   "meatSection": {
     "visible": true,
