@@ -100,7 +100,7 @@ content:
           - { name: copy, label: متن فوتر — دو زبان, component: bilingual }
           - { name: stamp, label: نوشتهٔ پایانی فوتر — دو زبان, component: bilingual }
       - name: customSections
-        label: بخش‌های دلخواه — افزودن، حذف و جابه‌جایی
+        label: بخش‌های متنی دلخواه (بدون اسلایدر محصول)
         type: object
         list:
           collapsible:
@@ -160,6 +160,41 @@ content:
             type: image
             options:
               extensions: [png, jpg, jpeg, webp]
+      - name: productCategories
+        label: دسته‌بندی محصولات — هر دسته یک بخش و اسلایدر جدا
+        description: دسته را اضافه کن، عنوان بده و محصولاتش را داخل همان دسته قرار بده. ترتیب دسته‌ها ترتیب نمایش در سایت است.
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: 'دستهٔ محصول {index}'
+        fields:
+          - name: title
+            label: عنوان دسته — رومانیایی و انگلیسی
+            component: bilingual
+            default: { ro: 'Categorie nouă', en: 'New category' }
+          - name: description
+            label: توضیح کوتاه زیر عنوان (اختیاری) — دو زبان
+            component: bilingual
+          - { name: visible, label: نمایش این دسته در سایت, type: boolean, default: true }
+          - name: products
+            label: محصولات داخل همین دسته — فقط این اسلایدر
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: 'محصول {index}'
+            fields:
+              - name: name
+                label: نام محصول — رومانیایی و انگلیسی
+                component: bilingual
+                default: { ro: 'Produs nou', en: 'New product' }
+              - { name: description, label: توضیحات محصول — دو زبان, component: bilingual }
+              - name: imageFile
+                label: عکس محصول (اختیاری)
+                type: image
+                options:
+                  extensions: [png, jpg, jpeg, webp]
 
 settings:
   content:

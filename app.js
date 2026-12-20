@@ -107,6 +107,7 @@ const SITE_DEFAULTS = {
 };
 let models = SHAWARMA_PRODUCTS.filter((item) => item && item.id);
 let meatItems = MEAT_PRODUCTS.filter((item) => item && item.id);
+let productCategories = [];
 let siteText = {};
 let siteSettings = mergeSettings(SITE_DEFAULTS, {});
 
@@ -407,15 +408,35 @@ function renderCarousel() {
 }
 
 function renderMeatItems() {
-  el.meatTrack.innerHTML = meatItems.map((item, index) => {
+  const categoriesHost = $('#product-categories');
+  const hasCategories = productCategories.some((category) => category && category.visible !== false);
+  $('#default-meat-arrows').hidden = hasCategories;
+  el.meatViewport.hidden = hasCategories;
+  if (hasCategories) {
+    categoriesHost.innerHTML = productCategories.filter((category) => category && category.visible !== false).map((category, index) => {
+      const title = textOf(category.title) || (language === 'ro' ? `Categorie ${index + 1}` : `Category ${index + 1}`);
+      const description = textOf(category.description);
+      const products = Array.isArray(category.products) ? category.products : [];
+      const cards = products.map((item, itemIndex) => renderMeatCard(item, itemIndex)).join('');
+      const emptyMessage = language === 'ro' ? 'Adaugă produse în această categorie din Pages CMS.' : 'Add products to this category in Pages CMS.';
+      const controls = products.length ? `<div class="meat-arrows"><button class="small-arrow glass-inset" type="button" data-scroll-category="${index}" data-scroll-direction="-1" aria-label="${escapeHTML(t('meatPrev'))}">‹</button><button class="small-arrow glass-inset" type="button" data-scroll-category="${index}" data-scroll-direction="1" aria-label="${escapeHTML(t('meatNext'))}">›</button></div>` : '';
+      return `<section class="product-category" aria-labelledby="product-category-title-${index}"><div class="product-category-heading"><div><h3 id="product-category-title-${index}">${escapeHTML(title)}</h3>${description ? `<p>${escapeHTML(description)}</p>` : ''}</div>${controls}</div>${products.length ? `<div class="meat-viewport category-viewport" data-category-viewport="${index}"><div class="meat-track">${cards}</div></div>` : `<p class="category-empty">${emptyMessage}</p>`}</section>`;
+    }).join('');
+    categoriesHost.querySelectorAll('img').forEach((image) => image.addEventListener('error', () => image.remove(), { once: true }));
+    return;
+  }
+  categoriesHost.innerHTML = '';
+  el.meatTrack.innerHTML = meatItems.map((item, index) => renderMeatCard(item, index)).join('');
+  el.meatTrack.querySelectorAll('img').forEach((image) => image.addEventListener('error', () => image.remove(), { once: true }));
+}
+
+function renderMeatCard(item, index) {
     const name = nameOf(item, `Product ${String(index + 1).padStart(2, '0')}`);
     const description = textOf(item.description);
     const image = item.imageFile
       ? `<img src="${escapeHTML(assetURL(item.imageFile))}" alt="${escapeHTML(name)}">`
       : '';
     return `<article class="meat-card"><div class="meat-cover">${image}</div><div class="meat-card-info"><div><h3>${escapeHTML(name)}</h3>${description ? `<p>${escapeHTML(description)}</p>` : ''}</div></div></article>`;
-  }).join('');
-  el.meatTrack.querySelectorAll('img').forEach((image) => image.addEventListener('error', () => image.remove(), { once: true }));
 }
 
 function selectModel(index) {
@@ -442,6 +463,9 @@ async function loadCatalog() {
       meatItems = catalog.meatProducts.filter((item) => item && typeof item === 'object').map((item, index) => ({
         ...item, id: item.id || `meat-${String(index + 1).padStart(2, '0')}`
       }));
+    }
+    if (Array.isArray(catalog.productCategories)) {
+      productCategories = catalog.productCategories.filter((category) => category && typeof category === 'object');
     }
     if (catalog.siteText && typeof catalog.siteText === 'object') siteText = catalog.siteText;
     siteSettings = mergeSettings(SITE_DEFAULTS, catalog.siteSettings || {});
@@ -496,6 +520,15 @@ document.addEventListener('click', (event) => {
     const direction = Number(scroll.dataset.scrollMeat);
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
     el.meatViewport.scrollBy({ left: direction * Math.max(250, el.meatViewport.clientWidth * .72), behavior: reduced ? 'auto' : 'smooth' });
+    return;
+  }
+  const categoryScroll = target.closest('[data-scroll-category]');
+  if (categoryScroll) {
+    const viewport = $(`[data-category-viewport="${categoryScroll.dataset.scrollCategory}"]`);
+    if (!viewport) return;
+    const direction = Number(categoryScroll.dataset.scrollDirection);
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    viewport.scrollBy({ left: direction * Math.max(250, viewport.clientWidth * .72), behavior: reduced ? 'auto' : 'smooth' });
   }
 });
 
