@@ -33,3 +33,20 @@
 .carousel-card model-viewer.rotisserie-model-viewer{left:52.5%;top:47%;width:61%;height:78%}
 @media(max-width:620px){.carousel-card model-viewer.rotisserie-model-viewer{left:52%;top:46%;width:66%;height:78%}}
 @media(max-width:365px){.carousel-card model-viewer.rotisserie-model-viewer{left:52%;top:46%;width:68%;height:77%}}
+
+/* CMS-controlled navigation, logo and custom content sections. */
+[hidden]{display:none!important}
+.main-nav>div{display:flex;align-items:center;gap:inherit}
+.brand-mark img{display:block;width:100%;height:100%;object-fit:contain}
+.custom-section{padding-top:18px;padding-bottom:42px}
+.custom-section-card{position:relative;display:grid;gap:13px;padding:clamp(22px,4vw,44px);overflow:hidden;border-radius:30px}
+.custom-section-card h2{max-width:900px;margin:0;font:500 clamp(38px,5vw,66px)/.98 var(--serif);letter-spacing:-.035em}
+.custom-section-card>p:not(.eyebrow){max-width:760px;margin:0;color:var(--muted);font-size:clamp(10px,1.1vw,14px);line-height:1.9;white-space:pre-line}
+.custom-section-image{display:block;width:min(100%,780px);max-height:440px;margin-top:8px;object-fit:contain;border:1px solid var(--glass-edge);border-radius:22px;background:color-mix(in srgb,var(--glass) 45%,transparent)}
+@media(max-width:620px){.main-nav>div{gap:10px}.custom-section{padding-top:10px;padding-bottom:28px}.custom-section-card{gap:10px;border-radius:22px}.custom-section-image{max-height:300px;border-radius:16px}}
+.brand-logo-image{width:35px;height:35px;flex:0 0 35px;object-fit:contain;border-radius:8px}
+@media(max-width:620px){.brand-logo-image{width:28px;height:28px;flex-basis:28px}}
+.change-model-button{flex:0 0 auto;min-height:40px;padding-inline:18px;font-size:9px}
+.meat-cover{border:0;background:transparent}
+.meat-cover::after{display:none}
+@media(max-width:620px){.change-model-button{min-height:36px;padding-inline:12px;font-size:7px}}

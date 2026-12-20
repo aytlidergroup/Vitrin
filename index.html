@@ -9,25 +9,28 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=20261220-0933">
+  <link rel="stylesheet" href="./styles.css?v=20261220-0958">
   <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.1.0/model-viewer.min.js"></script>
-  <script defer src="./app.js?v=20261220-0933"></script>
+  <script defer src="./app.js?v=20261220-0958"></script>
 </head>
 <body>
   <div class="ambient ambient--one" aria-hidden="true"></div>
   <div class="ambient ambient--two" aria-hidden="true"></div>
 
-  <header class="topbar glass" id="top">
-    <a class="brand" href="#top" aria-label="Vatra — pagina principală">
+  <header class="topbar glass" id="site-header">
+    <a class="brand" href="#site-header" aria-label="Vatra — pagina principală">
+      <img id="brand-logo-image" class="brand-logo-image" alt="" hidden>
       <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M17.5 3.8c1.8 5.1-2.7 6.4-1.4 10.2 1.1-1.3 2.2-2.4 3.6-3.1 4.6 4.1 5.3 8.5 2.9 12.5a8.1 8.1 0 0 1-13.9-.1c-2.2-4.2-.6-8.2 3.4-12.1-.3 3.1.6 4.2 1.8 4.8C12.7 10.5 17.7 9 17.5 3.8Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 20.3c-1.8 2.2-.7 4.8 1.4 4.8 2.3 0 3.2-2.8 1.3-4.9-.5 1.1-1.4 1.6-2.7 1.7" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></span>
-      <span class="brand-lockup"><strong>VATRA</strong><small>SHAWARMA ATELIER</small></span>
+      <span class="brand-lockup"><strong id="brand-name">VATRA</strong><small id="brand-tagline">SHAWARMA ATELIER</small></span>
     </a>
-    <nav class="main-nav" aria-label="Navigare principală">
+    <nav class="main-nav" id="main-nav" aria-label="Navigare principală">
+      <div id="main-nav-links">
       <a href="#shawarma" data-i18n="navShawarma">Shawarma</a>
       <a href="#meat" data-i18n="navMeat">Alte specialități</a>
+      </div>
     </nav>
     <div class="top-actions">
-      <div class="language-switch glass-inset" role="group" aria-label="Limba interfeței">
+      <div class="language-switch glass-inset" id="language-switch" role="group" aria-label="Limba interfeței">
         <button type="button" class="language-button is-active" data-language="ro" aria-pressed="true">RO</button><span aria-hidden="true"></span>
         <button type="button" class="language-button" data-language="en" aria-pressed="false">EN</button>
       </div>
@@ -39,7 +42,7 @@
   </header>
 
   <main>
-    <section class="intro page-wrap" aria-labelledby="intro-title">
+    <section class="intro page-wrap" id="hero-section" aria-labelledby="intro-title">
       <div class="intro-copy">
         <p class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="introEyebrow">VITRINA COMPANIEI · SHAWARMA & CARNE</span></p>
         <h1 id="intro-title"><span data-i18n="introLine1">Shawarma,</span><br><em data-i18n="introLine2">în mișcare.</em></h1>
@@ -52,7 +55,7 @@
 
     <section class="showcase page-wrap" id="shawarma" aria-labelledby="shawarma-title">
       <div class="section-heading">
-        <div><p class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="carouselEyebrow">COLECȚIA SHAWARMA</span></p><h2 id="shawarma-title" data-i18n="carouselTitle">Alege-ți <em>favorita.</em></h2></div>
+        <div><p class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="carouselEyebrow">COLECȚIA SHAWARMA</span></p><h2 id="shawarma-title"><span id="shawarma-title-lead">Alege-ți </span><em id="shawarma-title-accent">favorita.</em></h2></div>
         <p class="section-intro" data-i18n="carouselHelp">Glisează sau atinge o copertă laterală. Selecția ta ajunge în centru.</p>
       </div>
 
@@ -69,7 +72,7 @@
       </div>
       <div class="carousel-footer">
         <div class="carousel-dots" id="carousel-dots" role="group" aria-label="Alege modelul shawarma"></div>
-        <p class="carousel-hint"><span class="gesture-icon" aria-hidden="true">↔</span><span data-i18n="swipeHint">Glisează pentru a schimba modelul</span></p>
+        <button class="solid-pill change-model-button" id="change-model" type="button" data-i18n="changeShawarma">Schimbă shawarma</button>
       </div>
       <section class="details-panel glass" aria-labelledby="details-heading">
         <div class="details-intro">
@@ -82,14 +85,15 @@
 
     <section class="meat-section page-wrap" id="meat" aria-labelledby="meat-title">
       <div class="meat-heading">
-        <div><p class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="meatEyebrow">DIN ACEEAȘI VITRINĂ</span></p><h2 id="meat-title" data-i18n="meatTitle">Alte <em>specialități.</em></h2><p class="meat-intro" data-i18n="meatIntro">Specialități din carne selectate pentru vitrina companiei.</p></div>
+        <div><p class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="meatEyebrow">DIN ACEEAȘI VITRINĂ</span></p><h2 id="meat-title"><span id="meat-title-lead">Alte </span><em id="meat-title-accent">specialități.</em></h2><p class="meat-intro" data-i18n="meatIntro">Specialități din carne selectate pentru vitrina companiei.</p></div>
         <div class="meat-arrows"><button class="small-arrow glass-inset" type="button" data-scroll-meat="-1" aria-label="Derulează produsele înapoi">‹</button><button class="small-arrow glass-inset" type="button" data-scroll-meat="1" aria-label="Derulează produsele înainte">›</button></div>
       </div>
       <div class="meat-viewport" id="meat-viewport"><div class="meat-track" id="meat-track"></div></div>
       <p class="meat-footnote"><span class="note-dot"></span><span data-i18n="showcaseOnly">Doar prezentare · fără comenzi online</span></p>
     </section>
+    <div id="custom-sections"></div>
   </main>
 
-  <footer class="footer page-wrap"><a class="footer-brand" href="#top">VATRA<span>®</span></a><p data-i18n="footerCopy">Vitrină vizuală · Shawarma și specialități din carne</p><span class="footer-year">VATRA <span>·</span> SHAWARMA ATELIER</span></footer>
+  <footer class="footer page-wrap" id="site-footer"><a class="footer-brand" id="footer-brand" href="#site-header">VATRA<span>®</span></a><p data-i18n="footerCopy">Vitrină vizuală · Shawarma și specialități din carne</p><span class="footer-year" id="footer-stamp">VATRA <span>·</span> SHAWARMA ATELIER</span></footer>
 </body>
 </html>
