@@ -6,175 +6,157 @@ components:
   bilingual:
     type: object
     fields:
-      - { name: ro, label: رومانیایی, type: text }
-      - { name: en, label: انگلیسی, type: text }
+      - { name: ro, label: Română, type: text }
+      - { name: en, label: English, type: text }
 
 content:
+  - name: page_settings
+    label: تنظیمات صفحه و نوشته‌ها
+    type: file
+    path: content/site-settings.json
+    fields:
+      - name: pageTitle
+        label: عنوان تب مرورگر — دو زبان
+        component: bilingual
+      - name: metaDescription
+        label: توضیح کوتاه برای موتور جست‌وجو — دو زبان
+        component: bilingual
+      - name: brandName
+        label: نام برند در هدر
+        type: string
+      - name: brandTagline
+        label: نوشتهٔ کوچک کنار نام برند — دو زبان
+        component: bilingual
+      - name: brandLogo
+        label: لوگوی تصویری (اختیاری)
+        type: image
+        options:
+          extensions: [png, jpg, jpeg, webp, svg]
+      - name: headerVisible
+        label: روشن/خاموش کردن هدر
+        type: boolean
+      - name: brandMarkVisible
+        label: نمایش نشان کنار نام برند
+        type: boolean
+      - name: languageSwitchVisible
+        label: نمایش کلید رومانیایی / انگلیسی
+        type: boolean
+      - name: themeToggleVisible
+        label: نمایش کلید حالت روشن / تاریک
+        type: boolean
+      - name: navLinks
+        label: لینک‌های منوی بالا — افزودن، حذف یا مرتب‌کردن
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: 'لینک {index} · {fields.target}'
+        fields:
+          - name: label
+            label: متن لینک — رومانیایی و انگلیسی
+            component: bilingual
+          - name: target
+            label: مقصد لینک (مثلاً #shawarma یا #about)
+            type: string
+          - name: visible
+            label: نمایش این لینک
+            type: boolean
+      - name: hero
+        label: معرفی بالای صفحه
+        type: object
+        fields:
+          - { name: visible, label: نمایش معرفی, type: boolean }
+          - { name: eyebrow, label: نوشتهٔ کوچک بالای تیتر — دو زبان, component: bilingual }
+          - { name: titleLine1, label: تیتر خط اول — دو زبان, component: bilingual }
+          - { name: titleLine2, label: تیتر خط دوم — دو زبان, component: bilingual }
+          - { name: description, label: توضیح معرفی — دو زبان, component: bilingual }
+          - { name: note, label: جملهٔ کوتاه پایانی — دو زبان, component: bilingual }
+      - name: shawarmaSection
+        label: بخش اصلی شاورما و اسلایدر
+        type: object
+        fields:
+          - { name: visible, label: نمایش بخش شاورما, type: boolean }
+          - { name: eyebrow, label: نوشتهٔ کوچک بالای عنوان — دو زبان, component: bilingual }
+          - { name: titleLead, label: قسمت اول عنوان — دو زبان, component: bilingual }
+          - { name: titleAccent, label: قسمت رنگی عنوان — دو زبان, component: bilingual }
+          - { name: help, label: راهنمای کوتاه اسلایدر — دو زبان, component: bilingual }
+          - { name: detailsVisible, label: نمایش کادر نام و توضیحات زیر شاورما, type: boolean }
+      - name: meatSection
+        label: بخش محصولات گوشتی دیگر
+        type: object
+        fields:
+          - { name: visible, label: نمایش محصولات گوشتی, type: boolean }
+          - { name: eyebrow, label: نوشتهٔ کوچک بالای عنوان — دو زبان, component: bilingual }
+          - { name: titleLead, label: قسمت اول عنوان — دو زبان, component: bilingual }
+          - { name: titleAccent, label: قسمت رنگی عنوان — دو زبان, component: bilingual }
+          - { name: description, label: توضیح بخش — دو زبان, component: bilingual }
+          - { name: footerNoteVisible, label: نمایش یادداشت پایین محصولات, type: boolean }
+      - name: footer
+        label: نوشته‌های پایین صفحه (فوتر)
+        type: object
+        fields:
+          - { name: visible, label: نمایش فوتر, type: boolean }
+          - { name: brandName, label: نام برند در فوتر, type: string }
+          - { name: copy, label: متن فوتر — دو زبان, component: bilingual }
+          - { name: stamp, label: نوشتهٔ پایانی فوتر — دو زبان, component: bilingual }
+      - name: customSections
+        label: بخش‌های دلخواه — افزودن، حذف و جابه‌جایی
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: 'بخش {index} · {fields.id}'
+        fields:
+          - { name: id, label: شناسهٔ انگلیسی برای لینک، مثل about, type: string, default: about }
+          - { name: visible, label: نمایش این بخش, type: boolean, default: true }
+          - { name: eyebrow, label: نوشتهٔ کوچک بالای بخش — دو زبان, component: bilingual }
+          - { name: title, label: عنوان بخش — دو زبان, component: bilingual }
+          - { name: body, label: متن بخش — دو زبان, component: bilingual }
+          - name: imageFile
+            label: تصویر بخش (اختیاری)
+            type: image
+            options:
+              extensions: [png, jpg, jpeg, webp]
+
   - name: catalog
-    label: محتوای ویترین VATRA
+    label: محصولات ویترین — شاورما و گوشت
     type: file
     path: content/catalog.json
     fields:
-      - name: siteSettings
-        label: تنظیمات کامل صفحه
-        type: object
-        fields:
-          - name: pageTitle
-            label: عنوان تب مرورگر
-            component: bilingual
-          - name: metaDescription
-            label: توضیح کوتاه برای صفحه
-            component: bilingual
-          - name: brandName
-            label: نام برند در هدر
-            type: string
-          - name: brandTagline
-            label: نوشتهٔ کوچک کنار لوگو
-            component: bilingual
-          - name: brandLogo
-            label: لوگوی تصویری اختیاری
-            type: image
-            options:
-              extensions: [png, jpg, jpeg, webp, svg]
-          - name: headerVisible
-            label: نمایش هدر
-            type: boolean
-          - name: brandMarkVisible
-            label: نمایش لوگو/نشان کنار نام
-            type: boolean
-          - name: languageSwitchVisible
-            label: نمایش انتخاب زبان
-            type: boolean
-          - name: themeToggleVisible
-            label: نمایش دکمهٔ حالت شب و روز
-            type: boolean
-
-          - name: navLinks
-            label: لینک‌های منوی هدر (افزودن/حذف از فهرست)
-            type: object
-            list: true
-            fields:
-              - name: label
-                label: متن لینک
-                component: bilingual
-              - name: target
-                label: مقصد لینک (مثلاً #shawarma یا #about)
-                type: string
-              - name: visible
-                label: نمایش این لینک
-                type: boolean
-
-          - name: hero
-            label: بخش معرفی اصلی
-            type: object
-            fields:
-              - { name: visible, label: نمایش این بخش, type: boolean }
-              - { name: eyebrow, label: نوشتهٔ کوچک بالای تیتر, component: bilingual }
-              - { name: titleLine1, label: تیتر — خط اول, component: bilingual }
-              - { name: titleLine2, label: تیتر — خط دوم, component: bilingual }
-              - { name: description, label: توضیح معرفی, component: bilingual }
-              - { name: note, label: جملهٔ کوتاه زیر توضیح, component: bilingual }
-
-          - name: shawarmaSection
-            label: بخش اسلایدر شاورما
-            type: object
-            fields:
-              - { name: visible, label: نمایش این بخش, type: boolean }
-              - { name: eyebrow, label: نوشتهٔ کوچک بالای عنوان, component: bilingual }
-              - { name: titleLead, label: قسمت اول عنوان, component: bilingual }
-              - { name: titleAccent, label: قسمت رنگی عنوان, component: bilingual }
-              - { name: help, label: توضیح کنار عنوان, component: bilingual }
-              - { name: detailsVisible, label: نمایش مشخصات زیر اسلایدر, type: boolean }
-
-          - name: meatSection
-            label: بخش محصولات گوشتی
-            type: object
-            fields:
-              - { name: visible, label: نمایش این بخش, type: boolean }
-              - { name: eyebrow, label: نوشتهٔ کوچک بالای عنوان, component: bilingual }
-              - { name: titleLead, label: قسمت اول عنوان, component: bilingual }
-              - { name: titleAccent, label: قسمت رنگی عنوان, component: bilingual }
-              - { name: description, label: توضیح زیر عنوان, component: bilingual }
-              - { name: footerNoteVisible, label: نمایش یادداشت پایین محصولات, type: boolean }
-
-          - name: footer
-            label: بخش پایین صفحه
-            type: object
-            fields:
-              - { name: visible, label: نمایش فوتر, type: boolean }
-              - { name: brandName, label: نام برند در فوتر, type: string }
-              - { name: copy, label: متن توضیحی فوتر, component: bilingual }
-              - { name: stamp, label: نوشتهٔ انتهای فوتر, component: bilingual }
-
-          - name: customSections
-            label: بخش‌های دلخواه صفحه (افزودن/حذف/مرتب‌سازی)
-            type: object
-            list: true
-            fields:
-              - { name: id, label: شناسهٔ کوتاه انگلیسی (مثلاً about), type: string, required: true }
-              - { name: visible, label: نمایش این بخش, type: boolean }
-              - { name: eyebrow, label: نوشتهٔ کوچک بالای عنوان, component: bilingual }
-              - { name: title, label: عنوان بخش, component: bilingual }
-              - { name: body, label: متن بخش, component: bilingual }
-              - name: imageFile
-                label: عکس بخش (اختیاری)
-                type: image
-                options:
-                  extensions: [png, jpg, jpeg, webp]
-
-      - name: siteText
-        label: متن‌های قدیمی (برای سازگاری، تغییر این قسمت لازم نیست)
-        type: object
-        fields:
-          - { name: heroLine1, label: تیتر قدیمی خط اول, component: bilingual }
-          - { name: heroLine2, label: تیتر قدیمی خط دوم, component: bilingual }
-          - { name: heroDescription, label: توضیح قدیمی معرفی, component: bilingual }
-          - { name: heroNote, label: جملهٔ قدیمی معرفی, component: bilingual }
-          - { name: shawarmaHelp, label: راهنمای قدیمی شاورما, component: bilingual }
-          - { name: meatIntro, label: توضیح قدیمی محصولات, component: bilingual }
-          - { name: footerCopy, label: متن قدیمی فوتر, component: bilingual }
-
       - name: shawarma
-        label: اسلایدهای شاورما (افزودن/حذف/مرتب‌سازی)
+        label: شاورماها — افزودن، حذف یا مرتب‌کردن
         type: object
-        list: true
+        list:
+          collapsible:
+            collapsed: true
+            summary: 'شاورما {index}'
         fields:
-          - name: name
-            label: نام اسلاید
-            component: bilingual
-          - name: description
-            label: توضیح محصول
-            component: bilingual
-          - name: ovenNotes
-            label: مشخصات یا توضیحات تکمیلی
-            component: bilingual
+          - { name: name, label: نامی که در کادر توضیحات زیر اسلایدر می‌آید — دو زبان, component: bilingual }
+          - { name: description, label: توضیحات زیر اسلایدر — دو زبان, component: bilingual }
+          - { name: ovenNotes, label: مشخصات تکمیلی زیر اسلایدر — دو زبان, component: bilingual }
           - name: imageFile
-            label: عکس اسلاید (PNG/JPG/WebP)
+            label: عکس شاورما (اختیاری؛ خالی بماند تا چیزی جای آن نیاید)
             type: image
             options:
               extensions: [png, jpg, jpeg, webp]
           - name: modelFile
-            label: مدل سه‌بعدی چرخان (اختیاری، GLB)
+            label: مدل سه‌بعدی چرخان GLB (اختیاری)
             type: file
             options:
               extensions: [glb]
-          - name: isRotisserie
-            label: روی فر نمایش داده شود
-            type: boolean
-
+          - { name: isRotisserie, label: نمایش فر ثابت پشت این شاورما, type: boolean }
       - name: meatProducts
-        label: محصولات گوشتی دیگر (افزودن/حذف/مرتب‌سازی)
+        label: محصولات گوشتی دیگر — افزودن، حذف یا مرتب‌کردن
         type: object
-        list: true
+        list:
+          collapsible:
+            collapsed: true
+            summary: 'محصول گوشتی {index}'
         fields:
-          - name: name
-            label: نام محصول
-            component: bilingual
-          - name: description
-            label: توضیح محصول
-            component: bilingual
+          - { name: name, label: نام محصول — دو زبان, component: bilingual }
+          - { name: description, label: توضیحات محصول — دو زبان, component: bilingual }
           - name: imageFile
-            label: عکس محصول (PNG/JPG/WebP)
+            label: عکس محصول (اختیاری)
             type: image
             options:
               extensions: [png, jpg, jpeg, webp]
