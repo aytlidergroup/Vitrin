@@ -1,4 +1,44 @@
 {
+  "siteSettings": {
+    "pageTitle": {},
+    "metaDescription": {},
+    "brandTagline": {},
+    "headerVisible": false,
+    "brandMarkVisible": false,
+    "languageSwitchVisible": false,
+    "themeToggleVisible": false,
+    "navLinks": [],
+    "hero": {
+      "visible": false,
+      "eyebrow": {},
+      "titleLine1": {},
+      "titleLine2": {},
+      "description": {},
+      "note": {}
+    },
+    "shawarmaSection": {
+      "visible": false,
+      "eyebrow": {},
+      "titleLead": {},
+      "titleAccent": {},
+      "help": {},
+      "detailsVisible": false
+    },
+    "meatSection": {
+      "visible": false,
+      "eyebrow": {},
+      "titleLead": {},
+      "titleAccent": {},
+      "description": {},
+      "footerNoteVisible": false
+    },
+    "footer": {
+      "visible": false,
+      "copy": {},
+      "stamp": {}
+    },
+    "customSections": []
+  },
   "siteText": {
     "heroLine1": {},
     "heroLine2": {},
@@ -65,6 +105,14 @@
       },
       "description": {},
       "imageFile": "/assets/uploads/336-Lean-Mutton-leg-block-shank-off-editada-.jpg"
+    },
+    {
+      "name": {
+        "ro": "Carnati Vita Oaie",
+        "en": "Carnati Vita Oaie"
+      },
+      "description": {},
+      "imageFile": "/assets/uploads/222-IMG_2643.jpg"
     }
   ]
 }
