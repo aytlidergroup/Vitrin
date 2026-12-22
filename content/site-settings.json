@@ -77,8 +77,8 @@
     },
     "detailsVisible": true,
     "modelSize": 60,
-    "modelVerticalOffset": -18,
-    "modelCameraAzimuth": 0,
+    "modelVerticalOffset": 0,
+    "modelCameraAzimuth": 180,
     "modelCameraElevation": 100
   },
   "meatSection": {
